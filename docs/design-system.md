@@ -59,6 +59,9 @@ Un único breakpoint: `@media (min-width: 48rem)` (768 px).
 | Componente | Estado | Propósito | Variantes | Usado en |
 |---|---|---|---|---|
 | `.app-header` | nuevo | Nombre de la app y navegación `<nav aria-label>` | — | todas |
+| `.app-nav` | nuevo | Barra de navegación inferior (`Movimientos`, `Registrar`, `Presupuesto`) con `<nav aria-label>`. Página activa con `aria-current="page"` y subrayado | — | todas |
+| `.action-bar` | nuevo | Contenedor fijo sobre `.app-nav` con el botón primario (`+ Registrar gasto`, `Guardar movimiento`) en la zona del pulgar | — | movimientos, registrar |
+| `.segmented` | nuevo | Selector de dos opciones con radios nativos (`Gasto` / `Ingreso`). La opción activa muestra ✓ y borde grueso | — | registrar |
 | `.btn` | nuevo | Acción | `primary`, `secondary`, `danger`, `ghost` | todas |
 | `.field` | nuevo | Etiqueta visible + control + mensaje de error | `text`, `number`, `select`, `date` | registrar, presupuesto |
 | `.card` | nuevo | Contenedor de resumen o tarjeta por categoría | — | movimientos, presupuesto |
@@ -149,6 +152,8 @@ Tratamiento visual por estado. Ningún estado depende solo del color: cada celda
 | `.btn` secondary | borde + texto | fondo `--color-borde` | contorno | borde grueso | borde punteado | texto "Cargando…" | n/a | n/a |
 | `.field` | etiqueta visible + borde | borde grueso | contorno | borde grueso | fondo neutro + candado | `.skeleton` | placeholder no, etiqueta siempre | borde + ✖ + mensaje |
 | `.chip` | borde + texto | fondo suave | contorno | `aria-pressed="true"` + ✓ | borde punteado | n/a | n/a | n/a |
+| `.segmented` | borde + texto | fondo suave | contorno | radio marcado + ✓ + borde grueso | borde punteado | n/a | n/a | borde + ✖ + mensaje |
+| `.app-nav` | texto de cada pestaña | fondo suave | contorno | `aria-current="page"` + subrayado + texto en negrita | n/a | n/a | n/a | n/a |
 | `<cc-movimiento>` | fila con monto | fondo suave | contorno | n/a | n/a | `.skeleton` | `.state` + botón | `.alert` + `Reintentar` |
 | `<cc-barra-presupuesto>` | barra + aviso | n/a | contorno en `role="progressbar"` | n/a | n/a | `.skeleton` | `.state` "Sin límite" | `.alert` + `Reintentar` |
 | `.badge` | texto + ícono | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
