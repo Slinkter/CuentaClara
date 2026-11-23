@@ -27,10 +27,12 @@
  * Resultado calculado por la lógica; no viaja por la API.
  * @typedef {Object} ResumenPresupuesto
  * @property {CategoriaGasto} categoria
+ * @property {string} etiqueta Nombre visible de la categoría.
  * @property {number} limite Soles.
  * @property {number} gastado Soles.
  * @property {number} porcentaje 0 o más. Más de 100 significa excedido.
  * @property {"normal" | "cerca" | "excedido"} estado
+ * @property {string} avisoTexto "", "Cerca del límite" o "Te pasaste por S/ X".
  */
 
 /**
