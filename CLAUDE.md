@@ -1,38 +1,38 @@
-# CLAUDE.md
+# CuentaClara
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+App web personal para registrar gastos e ingresos y controlar un presupuesto mensual en soles. La usa Diego, diseñador freelance, desde el celular con una mano.
 
-## Estado del repo
+## 1. Contexto tecnológico
+- Stack: HTML, CSS y JavaScript con módulos ES (`<script type="module">`). Sin frameworks, sin npm, sin build. JSDoc con `// @ts-check` en todo `js/`.
+- Comandos: pruebas con `node --test`. La UI se abre con Live Server. Si aparece otro comando, agrégalo aquí.
+- Entorno: Windows. Rutas con `\` en comandos de shell, `/` en código.
 
-CuentaClara es una app web personal (gastos, ingresos y presupuesto mensual en soles). Por ahora el repo solo tiene documentación y wireframes. No hay código, ni `package.json`, ni tests, ni comandos de build o lint. No inventes comandos: si aparecen, agrégalos aquí.
+## 2. Contexto arquitectónico
+- Estructura: `styles/` (tokens, componentes), `js/` (contratos, modelos, lógica, api, estado, componentes, rutas, pantallas), `docs/` (fuentes de verdad), `*.html` en la raíz.
+- Capas y dependencias, en una dirección: `styles/tokens.css` → `styles/components.css` → `js/contratos/` + `js/modelos/` → `js/logica/` + `js/api/` + `js/estado/` → `js/componentes/` → `js/rutas.js` + `js/pantallas/` + `*.html`. Ninguna capa importa de una capa superior.
+- Decisiones: las páginas nunca tocan `localStorage`; todo pasa por `js/api/cuentaclara-api.js` (API simulada, acepta `?fallo=movimientos` y `?fallo=presupuesto`). Custom elements sin Shadow DOM: `<cc-movimiento>`, `<cc-barra-presupuesto>`.
+- Fuente de verdad: `docs/historias-de-usuario.md` (requisitos y criterios `HU01-x`, `HU02-x`, `HU03-x`), `docs/api/contrato-v1.md` (API), `docs/design-system.md` (tokens y componentes).
 
-## Comandos
+## 3. Contexto de ingeniería
+- Convenciones: prefijo `cc-` en componentes y eventos. Texto de usuario escapado con `esc()`. Solo `<a>`, `<button>` y controles nativos para interacción.
+- Calidad: WCAG 2.2 AA. Objetivos táctiles `≥ 44 px`. Diseño mobile-first a `360 px` sin scroll horizontal. Lighthouse Accessibility `≥ 95`. Cero colores hex fuera de `styles/tokens.css` (lo verifica `.claude/hooks/guardian-tokens.mjs`).
+- Verificación: `node --test` en verde. Auditoría con el subagente `revisor-a11y`. Pruebas manuales a `360 px` anotadas en el reporte.
+- Terminado significa: cada criterio de la HU citado con línea de código; 0 hex fuera de tokens; `node --test` en verde; pruebas manuales listadas como "no verificado" si no se hicieron.
 
-- Verificar herramientas (según `README.md`): `node --version`, `git --version`, `claude --version`.
-- Crear la estructura de carpetas (Windows, según `README.md`): `mkdir docs, docs\wireframes, docs\api, datos, styles, js, tests, scripts, .claude\rules, .claude\skills\nueva-pantalla, .claude\agents, .claude\hooks`.
+## 4. Contexto de negocio
+- Usuarios: Diego registra gastos en el celular, con una mano, justo después de pagar. Revisa el resumen mensual en laptop (`≥ 1024 px`).
+- Glosario: términos del dominio en `@docs/glosario.md`.
+- Reglas de negocio que el código debe respetar:
+  - Monto: mayor que `0`, hasta `S/ 10 000`, máximo `2` decimales.
+  - Fecha: hoy o anterior, dentro de los últimos `60` días, formato `YYYY-MM-DD`.
+  - Categorías fijas. Gastos: `Comida`, `Transporte`, `Vivienda`, `Servicios`, `Ocio`, `Otros`. Ingresos: `Trabajo`, `Otros ingresos`.
+  - Descripción: obligatoria, máximo `60` caracteres.
+  - Presupuesto: al `80 %` se muestra `"Cerca del límite"`; al pasar el `100 %`, `"Te pasaste por S/ X"`. Siempre en texto, nunca solo color.
+  - Solo se editan o eliminan movimientos del mes en curso. La eliminación se confirma en la página, nunca con `window.confirm()`.
+- Tono: español de Perú. Moneda `S/ 25.50` con punto decimal y espacio en miles (`S/ 10 000`).
 
-## Arquitectura prevista
-
-El producto se define en `docs/historias-de-usuario.md`. Léelo antes de implementar. Contiene las reglas de negocio transversales y los criterios de aceptación `HU01-x`, `HU02-x`, `HU03-x`.
-
-- Tres pantallas HTML: `movimientos.html` (HU-01), `registrar.html` (HU-02, mismo formulario para crear y editar con `#/editar/<id>`) y `presupuesto.html` (HU-03).
-- Rutas compartibles por hash (`#/YYYY-MM/categoria`), manejadas por `js/rutas.js`.
-- Custom elements sin Shadow DOM: `<cc-movimiento>` y `<cc-barra-presupuesto>`. El texto se escapa con `esc()`.
-- Ninguna pantalla accede a `localStorage` directo. Todo pasa por `js/api/cuentaclara-api.js`, una API simulada que acepta `?fallo=movimientos` y `?fallo=presupuesto` para probar errores.
-- Estilos: los colores hex solo viven en `styles/tokens.css`.
-- Layout: diseño a `360 px` con una mano. Desktop `≥ 1024 px` para el resumen.
-
-## Reglas de dominio que el código debe respetar
-
-- Monto: mayor que `0`, hasta `S/ 10 000`, máximo `2` decimales.
-- Fecha: hoy o anterior, dentro de los últimos `60` días, formato `YYYY-MM-DD`.
-- Categorías fijas. Gastos: `Comida`, `Transporte`, `Vivienda`, `Servicios`, `Ocio`, `Otros`. Ingresos: `Trabajo`, `Otros ingresos`.
-- Descripción: obligatoria, máximo `60` caracteres.
-- Presupuesto: aviso `"Cerca del límite"` al `80 %`, `"Te pasaste por S/ X"` al pasar el `100 %`. El aviso va en texto, nunca solo en color.
-- Editar o eliminar solo movimientos del mes en curso. La eliminación se confirma en la página, nunca con `window.confirm()`.
-
-## Documentación de referencia
-
-- `docs/ux.md`: principios de UX con evidencia por pantalla.
-- `docs/wireframes/wireframe.md` y `docs/wireframes/prompt-figma-make.md`: prompts y checklist de wireframes.
-- `docs/bitacora-hitl.md`: registro de correcciones a la IA. Las reglas nuevas que salgan de ahí deben pasar a este archivo o a `.claude/rules/`.
+## 5. Contexto operativo
+- Forma de trabajo: plan antes de editar más de 1 archivo. Cambios acotados. Reporte final en tabla: criterio · cumple / no cumple / no verificado · evidencia. Usa `/nueva-pantalla` y el subagente `revisor-a11y`.
+- Git: commits con formato `[TIPO] - HU-0X: qué cambió`, con `TIPO` en `ADD`, `UPDATE`, `DELETE` o `MODIFY`. Nunca `git push`.
+- Límites: no tocar `.env`. Pedir aprobación antes de `git commit`, `git add` o editar `componentes.html`.
+- Al compactar: conservar reglas de negocio, lista "Terminado significa", ruta de la fuente de verdad y el formato de commit.
