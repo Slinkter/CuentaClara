@@ -9,7 +9,7 @@ App web personal para registrar gastos e ingresos y controlar un presupuesto men
 
 ## 2. Contexto arquitectónico
 - Estructura: `styles/` (tokens, componentes), `js/` (contratos, modelos, lógica, api, estado, componentes, rutas, pantallas), `docs/` (fuentes de verdad), `*.html` en la raíz.
-- Capas y dependencias, en una dirección: `styles/tokens.css` → `styles/components.css` → `js/contratos/` + `js/modelos/` → `js/logica/` + `js/api/` + `js/estado/` → `js/componentes/` → `js/rutas.js` + `js/pantallas/` + `*.html`. Ninguna capa importa de una capa superior.
+- Capas y dependencias, en una dirección: `styles/tokens.css` → `styles/components.css` → `js/contratos/` + `js/modelos/` + `js/utils/` (fechas puras, en `js/utils/fecha.js`) → `js/logica/` + `js/api/` + `js/estado/` → `js/componentes/` → `js/rutas.js` + `js/pantallas/` + `*.html`. Ninguna capa importa de una capa superior.
 - Decisiones: las páginas nunca tocan `localStorage`; todo pasa por `js/api/cuentaclara-api.js` (API simulada, acepta `?fallo=movimientos` y `?fallo=presupuesto`). Custom elements sin Shadow DOM: `<cc-movimiento>`, `<cc-barra-presupuesto>`.
 - Fuente de verdad: `docs/historias-de-usuario.md` (requisitos y criterios `HU01-x`, `HU02-x`, `HU03-x`), `docs/api/contrato-v1.md` (API), `docs/design-system.md` (tokens y componentes).
 
