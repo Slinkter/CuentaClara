@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitrina · CuentaClara</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#principal">Saltar al contenido</a>
+
+  <header class="app-header">
+    <div class="container">
+      <div class="app-header__fila">
+        <span class="app-header__nombre">CuentaClara</span>
+        <button id="tema" class="btn btn--secondary" type="button" aria-pressed="false">Tema oscuro</button>
+      </div>
+      <p class="texto-secundario">Vitrina del design system · Capa 1</p>
+    </div>
+  </header>
+
+  <main id="principal" class="container stack" style="--stack-gap: var(--espacio-6)">
+
+    <!-- Primitivas de layout -->
+    <section class="stack" aria-labelledby="t-layout">
+      <h1 id="t-layout">Primitivas de layout</h1>
+      <p class="texto-secundario">Un solo breakpoint a 48rem (768 px): 1 columna en celular, 2 en laptop.</p>
+      <div class="split">
+        <div class="card"><h3>Columna 1</h3><p class="texto-secundario">.split</p></div>
+        <div class="card"><h3>Columna 2</h3><p class="texto-secundario">.split</p></div>
+      </div>
+      <div class="cluster">
+        <span class="badge">.cluster</span>
+        <span class="badge">envuelve</span>
+        <span class="badge">sin scroll</span>
+        <span class="badge">horizontal</span>
+      </div>
+    </section>
+
+    <!-- Botones -->
+    <section class="stack" aria-labelledby="t-botones">
+      <h2 id="t-botones">Botones</h2>
+      <div class="cluster">
+        <button class="btn btn--primary" type="button">Guardar movimiento</button>
+        <button class="btn btn--secondary" type="button">Cancelar</button>
+        <button class="btn btn--danger" type="button">Eliminar</button>
+        <button class="btn btn--ghost" type="button">Editar límite</button>
+      </div>
+      <div class="cluster">
+        <button class="btn btn--primary" type="button" disabled>No disponible</button>
+        <button class="btn btn--primary" type="button" aria-busy="true">Guardando…</button>
+      </div>
+      <button class="btn btn--primary btn--block" type="button">+ Registrar gasto (ancho completo, 48 px)</button>
+    </section>
+
+    <!-- Campos -->
+    <section class="stack" aria-labelledby="t-campos">
+      <h2 id="t-campos">Campos</h2>
+
+      <div class="field">
+        <label class="field__label" for="monto">Monto en soles (S/)</label>
+        <input class="field__control" id="monto" type="text" inputmode="decimal" autocomplete="off" aria-describedby="monto-ayuda">
+        <p class="field__hint" id="monto-ayuda">Hasta S/ 10 000, máximo 2 decimales.</p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="monto-error">Monto con error</label>
+        <input class="field__control" id="monto-error" type="text" inputmode="decimal" value="10 000.01" aria-invalid="true" aria-describedby="monto-error-msg">
+        <p class="field__error" id="monto-error-msg" aria-live="polite">✖ El monto no puede pasar de S/ 10 000.</p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="categoria">Categoría</label>
+        <select class="field__control" id="categoria">
+          <option>Comida</option>
+          <option>Transporte</option>
+          <option>Vivienda</option>
+          <option>Servicios</option>
+          <option>Ocio</option>
+          <option>Otros</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="descripcion">Descripción</label>
+        <textarea class="field__control" id="descripcion" maxlength="60" aria-describedby="descripcion-cuenta"></textarea>
+        <p class="field__count" id="descripcion-cuenta">0/60</p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="fecha-off">Fecha (deshabilitado)</label>
+        <input class="field__control" id="fecha-off" type="text" value="2026-09-01" disabled aria-describedby="fecha-off-ayuda">
+        <p class="field__hint" id="fecha-off-ayuda">Solo se editan movimientos del mes en curso.</p>
+      </div>
+    </section>
+
+    <!-- Segmented -->
+    <section class="stack" aria-labelledby="t-segmented">
+      <h2 id="t-segmented">Selector segmentado</h2>
+      <fieldset class="segmented">
+        <legend>Tipo de movimiento</legend>
+        <label class="segmented__opcion">
+          <input class="segmented__input" type="radio" name="tipo" value="gasto" checked>
+          <span class="segmented__texto">Gasto</span>
+        </label>
+        <label class="segmented__opcion">
+          <input class="segmented__input" type="radio" name="tipo" value="ingreso">
+          <span class="segmented__texto">Ingreso</span>
+        </label>
+      </fieldset>
+    </section>
+
+    <!-- Chips -->
+    <section class="stack" aria-labelledby="t-chips">
+      <h2 id="t-chips">Chips de filtro</h2>
+      <div class="cluster" role="group" aria-label="Filtrar por categoría">
+        <button class="chip" type="button" aria-pressed="true">Todas</button>
+        <button class="chip" type="button" aria-pressed="false">Comida</button>
+        <button class="chip" type="button" aria-pressed="false">Transporte</button>
+        <button class="chip" type="button" aria-pressed="false">Trabajo</button>
+        <button class="chip" type="button" aria-pressed="false" disabled>Ocio</button>
+      </div>
+    </section>
+
+    <!-- Badges -->
+    <section class="stack" aria-labelledby="t-badges">
+      <h2 id="t-badges">Badges</h2>
+      <div class="cluster">
+        <span class="badge">Gasto</span>
+        <span class="badge badge--ok">✓ Normal</span>
+        <span class="badge badge--warn">⚠ Cerca del límite</span>
+        <span class="badge badge--over">✖ Te pasaste por S/ 45.00</span>
+      </div>
+    </section>
+
+    <!-- Alertas -->
+    <section class="stack" aria-labelledby="t-alertas">
+      <h2 id="t-alertas">Alertas</h2>
+      <div class="alert alert--error" role="alert">✖ Solo se pueden editar movimientos del mes en curso.</div>
+      <div class="alert alert--ok" role="status">✓ Movimiento guardado.</div>
+      <div class="alert">Los datos son locales y no se sincronizan.</div>
+    </section>
+
+    <!-- Estados de presupuesto -->
+    <section class="stack" aria-labelledby="t-presupuesto">
+      <h2 id="t-presupuesto">Estados del presupuesto</h2>
+
+      <div class="split">
+        <article class="card card--ok stack" style="--stack-gap: var(--espacio-2)">
+          <h3>Transporte</h3>
+          <div class="progress progress--ok" role="progressbar" aria-label="Transporte: 45 % del límite" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" style="--valor: 45%">
+            <span class="progress__fill"></span>
+          </div>
+          <p>S/ 90.00 de S/ 200.00 · 45 %</p>
+          <span class="badge badge--ok">✓ Normal</span>
+        </article>
+
+        <article class="card card--warn stack" style="--stack-gap: var(--espacio-2)">
+          <h3>Vivienda</h3>
+          <div class="progress progress--warn" role="progressbar" aria-label="Vivienda: 85 % del límite" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" style="--valor: 85%">
+            <span class="progress__fill"></span>
+          </div>
+          <p>S/ 680.00 de S/ 800.00 · 85 %</p>
+          <span class="badge badge--warn">⚠ Cerca del límite</span>
+        </article>
+
+        <article class="card card--over stack" style="--stack-gap: var(--espacio-2)">
+          <h3>Ocio</h3>
+          <div class="progress progress--over" role="progressbar" aria-label="Ocio: 130 % del límite" aria-valuenow="100" aria-valuetext="130 % del límite, excedido" aria-valuemin="0" aria-valuemax="100" style="--valor: 100%">
+            <span class="progress__fill"></span>
+          </div>
+          <p>S/ 195.00 de S/ 150.00 · 130 %</p>
+          <span class="badge badge--over">✖ Te pasaste por S/ 45.00</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Estados de vista -->
+    <section class="stack" aria-labelledby="t-vistas">
+      <h2 id="t-vistas">Estados de vista</h2>
+
+      <div class="state" aria-busy="true">
+        <p>Cargando movimientos…</p>
+        <div aria-hidden="true">
+          <span class="skeleton"></span>
+          <span class="skeleton skeleton--corto"></span>
+        </div>
+      </div>
+
+      <div class="state">
+        <p>No hay movimientos con este filtro. Prueba otra categoría o mes.</p>
+        <button class="btn btn--secondary" type="button">Ver todas las categorías</button>
+      </div>
+
+      <div class="state">
+        <div class="alert alert--error" role="alert">✖ No pudimos cargar los datos. Inténtalo otra vez.</div>
+        <button class="btn btn--secondary" type="button">Reintentar</button>
+      </div>
+    </section>
+
+    <!-- Navegación y barra de acción -->
+    <section class="stack" aria-labelledby="t-nav">
+      <h2 id="t-nav">Barra de acción y navegación</h2>
+      <p class="texto-secundario">En las pantallas son fijas abajo; aquí se muestran en línea.</p>
+      <div class="action-bar action-bar--inline">
+        <button class="btn btn--primary btn--block" type="button">Guardar movimiento</button>
+      </div>
+      <nav class="app-nav app-nav--inline" aria-label="Principal">
+        <a href="#movimientos" aria-current="page">Movimientos</a>
+        <a href="#registrar">Registrar</a>
+        <a href="#presupuesto">Presupuesto</a>
+      </nav>
+    </section>
+
+  </main>
+
+  <script type="module">
+    const boton = document.getElementById("tema");
+    boton.addEventListener("click", () => {
+      const oscuro = document.documentElement.dataset.theme !== "dark";
+      document.documentElement.dataset.theme = oscuro ? "dark" : "light";
+      boton.setAttribute("aria-pressed", String(oscuro));
+    });
+  </script>
+</body>
+</html>

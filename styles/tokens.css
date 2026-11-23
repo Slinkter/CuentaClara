@@ -1,0 +1,148 @@
+/*
+  tokens.css · CuentaClara
+  Única fuente de colores hex del proyecto (lo verifica .claude/hooks/guardian-tokens.mjs).
+  Tres capas, en una dirección: Primitivos -> Semánticos (claro y oscuro) -> Componente.
+  Valores y contrastes documentados en docs/design-system.md.
+*/
+
+/* ==========================================================================
+   CAPA 1 · PRIMITIVOS
+   Valores crudos. Nunca se usan en components.css ni en HTML.
+   ========================================================================== */
+:root {
+  /* Grises */
+  --gris-0: #ffffff;
+  --gris-50: #ededea;
+  --gris-100: #eeeeeb;
+  --gris-200: #b5b5b0;
+  --gris-300: #8a8a85;
+  --gris-500: #767672;
+  --gris-600: #5c5c58;
+  --gris-700: #3a3a38;
+  --gris-900: #1a1a18;
+  --gris-950: #141413;
+
+  /* Verde · estado normal */
+  --verde-100: #e3f1e6;
+  --verde-200: #a8e0b5;
+  --verde-300: #5db870;
+  --verde-500: #3e8e4f;
+  --verde-800: #1f4d2a;
+  --verde-900: #1e3a25;
+
+  /* Ámbar · cerca del límite */
+  --ambar-100: #fff1cc;
+  --ambar-200: #ffd97a;
+  --ambar-400: #e0a100;
+  --ambar-500: #b87a00;
+  --ambar-800: #6b4400;
+  --ambar-900: #4a3a10;
+
+  /* Rojo · excedido y errores */
+  --rojo-100: #fbe0de;
+  --rojo-200: #ffb4ab;
+  --rojo-400: #e5736a;
+  --rojo-600: #b3261e;
+  --rojo-800: #8e1b12;
+  --rojo-900: #4a1d1a;
+
+  /* Azul · acción y foco */
+  --azul-300: #7aa7f0;
+  --azul-600: #1f5fbf;
+
+  /* Espaciado */
+  --espacio-1: 0.25rem;
+  --espacio-2: 0.5rem;
+  --espacio-3: 0.75rem;
+  --espacio-4: 1rem;
+  --espacio-5: 1.5rem;
+  --espacio-6: 2rem;
+
+  /* Tipografía y forma */
+  --fuente-familia: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fuente-base: 1rem;
+  --fuente-pequena: 0.875rem;
+  --fuente-titulo: 1.5rem;
+  --fuente-monto: 1.25rem;
+  --radio-m: 0.5rem;
+}
+
+/* ==========================================================================
+   CAPA 2 · SEMÁNTICOS (tema claro por defecto)
+   Texto >= 4.5:1; barras, bordes de control y foco >= 3:1.
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  --color-fondo: var(--gris-0);
+  --color-fondo-suave: var(--gris-100);
+  --color-texto: var(--gris-900);
+  --color-texto-secundario: var(--gris-600);
+  --color-borde: var(--gris-100);
+  --color-borde-control: var(--gris-500);
+  --color-foco: var(--azul-600);
+  --color-accion: var(--azul-600);
+  --color-accion-texto: var(--gris-0);
+  --color-peligro: var(--rojo-600);
+  --color-peligro-texto: var(--gris-0);
+  --color-skeleton: var(--gris-100);
+
+  /* Presupuesto · normal (< 80 %) */
+  --color-budget-ok-bg: var(--verde-100);
+  --color-budget-ok-text: var(--verde-800);
+  --color-budget-ok-bar: var(--verde-500);
+
+  /* Presupuesto · advertencia (80 % - 100 %, "Cerca del límite") */
+  --color-budget-warn-bg: var(--ambar-100);
+  --color-budget-warn-text: var(--ambar-800);
+  --color-budget-warn-bar: var(--ambar-500);
+
+  /* Presupuesto · excedido (> 100 %, "Te pasaste por S/ X") */
+  --color-budget-over-bg: var(--rojo-100);
+  --color-budget-over-text: var(--rojo-800);
+  --color-budget-over-bar: var(--rojo-600);
+}
+
+/* Tema oscuro: par para cada token semántico de arriba */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-fondo: var(--gris-950);
+  --color-fondo-suave: var(--gris-700);
+  --color-texto: var(--gris-50);
+  --color-texto-secundario: var(--gris-200);
+  --color-borde: var(--gris-700);
+  --color-borde-control: var(--gris-300);
+  --color-foco: var(--azul-300);
+  --color-accion: var(--azul-300);
+  --color-accion-texto: var(--gris-950);
+  --color-peligro: var(--rojo-400);
+  --color-peligro-texto: var(--gris-950);
+  --color-skeleton: var(--gris-700);
+
+  --color-budget-ok-bg: var(--verde-900);
+  --color-budget-ok-text: var(--verde-200);
+  --color-budget-ok-bar: var(--verde-300);
+
+  --color-budget-warn-bg: var(--ambar-900);
+  --color-budget-warn-text: var(--ambar-200);
+  --color-budget-warn-bar: var(--ambar-400);
+
+  --color-budget-over-bg: var(--rojo-900);
+  --color-budget-over-text: var(--rojo-200);
+  --color-budget-over-bar: var(--rojo-400);
+}
+
+/* ==========================================================================
+   CAPA 3 · COMPONENTE
+   Medidas propias de componentes. Consumen solo semánticos o valores sin color.
+   ========================================================================== */
+:root {
+  --btn-alto: 3rem; /* 48 px */
+  --tap-min: 2.75rem; /* 44 px */
+  --field-alto: 3rem; /* 48 px */
+  --barra-alto: 0.75rem; /* 12 px */
+  --foco-grosor: 3px;
+  --nav-alto: 3.5rem; /* 56 px */
+  --contenedor-max: 60rem;
+}
