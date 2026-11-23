@@ -74,7 +74,7 @@ Un único breakpoint: `@media (min-width: 48rem)` (768 px).
 | `<cc-movimiento>` | negocio, futuro | Fila tocable: descripción, categoría, fecha, monto con signo y `Gasto`/`Ingreso` | — | movimientos |
 | `<cc-barra-presupuesto>` | negocio, futuro | Barra de consumo con límite, gastado, restante o excedido, porcentaje y aviso | `ok`, `warn`, `over` | presupuesto |
 
-Clases de `<cc-movimiento>`: `.cc-mov__desc`, `.cc-mov__meta`, `.cc-mov__monto`. Clases de `<cc-barra-presupuesto>`: `.cc-barra__track`, `.cc-barra__fill`, `.cc-barra__aviso`.
+`<cc-movimiento>` usa `.list-row` (`__principal`, `__titulo`, `__lado`, `__monto`, `__acciones`), `.badge` y `.btn`. `<cc-barra-presupuesto>` usa `.card--ok|warn|over`, `.progress` (`--ok|warn|over`, `__fill`), `.badge` y `.btn--ghost`. Ambos elementos se muestran como bloque y no llevan CSS propio. Utilidades añadidas: `.stack--s` y `.cluster--entre`. Contrato de los componentes: [componentes-negocio.md](componentes-negocio.md).
 
 ## 5. Design tokens en 3 capas
 

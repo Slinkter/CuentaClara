@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Componentes de negocio · CuentaClara</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#principal">Saltar al contenido</a>
+
+  <header class="app-header">
+    <div class="container">
+      <div class="app-header__fila">
+        <span class="app-header__nombre">CuentaClara</span>
+        <button id="tema" class="btn btn--secondary" type="button" aria-pressed="false">Tema oscuro</button>
+      </div>
+      <p class="texto-secundario">Vitrina · Capa 4 · <a href="componentes.html">Design system</a></p>
+    </div>
+  </header>
+
+  <main id="principal" class="container stack" style="--stack-gap: var(--espacio-6)">
+
+    <section class="stack" aria-labelledby="t-mov">
+      <h1 id="t-mov">&lt;cc-movimiento&gt;</h1>
+      <p class="texto-secundario">Datos reales de <code>datos/</code>, con hoy fijado en 2026-11-23. Prueba clics y Tab.</p>
+      <div id="lista-movimientos"></div>
+    </section>
+
+    <section class="stack" aria-labelledby="t-xss">
+      <h2 id="t-xss">Prueba de XSS</h2>
+      <p class="texto-secundario">La descripción siguiente debe verse como texto y no ejecutar nada.</p>
+      <div id="lista-xss"></div>
+    </section>
+
+    <section class="stack" aria-labelledby="t-barras">
+      <h2 id="t-barras">&lt;cc-barra-presupuesto&gt;</h2>
+      <div id="lista-barras" class="split"></div>
+    </section>
+
+    <section class="stack" aria-labelledby="t-log">
+      <h2 id="t-log">Registro de eventos cc-*</h2>
+      <ol id="log" class="stack stack--s" role="log" aria-label="Eventos recibidos">
+        <li class="texto-secundario" id="log-vacio">Aún no hay eventos.</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <script type="module">
+    import "./js/componentes/index.js";
+    import { cargarSemilla } from "./js/api/cuentaclara-api.js";
+    import { aMovimientos, aPresupuestos } from "./js/contratos/mapeadores.js";
+    import { puedeModificarMovimiento } from "./js/logica/movimientos.js";
+    import { resumenPresupuestosDelMes } from "./js/logica/presupuesto.js";
+
+    const HOY = "2026-11-23"; // fijo para que coincida con los datos de ejemplo
+
+    const { semillaMovimientos, semillaPresupuestos } = await cargarSemilla();
+    const movimientos = aMovimientos(semillaMovimientos);
+
+    function agregarMovimiento(contenedor, movimiento) {
+      const el = document.createElement("cc-movimiento");
+      el.movimiento = movimiento;
+      el.puedeModificar = puedeModificarMovimiento(movimiento, HOY);
+      contenedor.append(el);
+    }
+
+    const lista = document.getElementById("lista-movimientos");
+    for (const id of ["mov_0009", "mov_0020", "mov_0001"]) {
+      agregarMovimiento(lista, movimientos.find((m) => m.id === id));
+    }
+
+    agregarMovimiento(document.getElementById("lista-xss"), {
+      id: "mov_xss", tipo: "gasto", categoria: "otros", monto: 1, fecha: "2026-11-23", creadoEn: "2026-11-23",
+      descripcion: "<img src=x onerror=alert(1)>",
+    });
+
+    const delMes = movimientos.filter((m) => m.fecha.startsWith("2026-11"));
+    const resumenes = resumenPresupuestosDelMes(delMes, aPresupuestos(semillaPresupuestos["2026-11"]));
+    const barras = document.getElementById("lista-barras");
+    for (const categoria of ["ocio", "transporte", "comida"]) {
+      const el = document.createElement("cc-barra-presupuesto");
+      el.resumen = resumenes.find((r) => r.categoria === categoria);
+      barras.append(el);
+    }
+
+    const log = document.getElementById("log");
+    for (const nombre of ["cc-editar", "cc-solicitar-eliminar", "cc-editar-limite"]) {
+      document.addEventListener(nombre, (e) => {
+        document.getElementById("log-vacio")?.remove();
+        const li = document.createElement("li");
+        li.textContent = `${nombre} ${JSON.stringify(e.detail)}`;
+        log.prepend(li);
+      });
+    }
+
+    const boton = document.getElementById("tema");
+    boton.addEventListener("click", () => {
+      const oscuro = document.documentElement.dataset.theme !== "dark";
+      document.documentElement.dataset.theme = oscuro ? "dark" : "light";
+      boton.setAttribute("aria-pressed", String(oscuro));
+    });
+  </script>
+</body>
+</html>

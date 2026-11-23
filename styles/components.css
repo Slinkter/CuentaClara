@@ -111,6 +111,14 @@ svg {
   gap: var(--cluster-gap, var(--espacio-2));
 }
 
+.stack--s {
+  --stack-gap: var(--espacio-2);
+}
+
+.cluster--entre {
+  justify-content: space-between;
+}
+
 .split {
   display: grid;
   grid-template-columns: 1fr;
@@ -454,6 +462,41 @@ textarea.field__control {
   --_bg: var(--color-budget-over-bg);
   --_fg: var(--color-budget-over-text);
   --_border: var(--color-budget-over-bar);
+}
+
+/* ---------- Custom elements de negocio (sin Shadow DOM) ---------- */
+cc-movimiento,
+cc-barra-presupuesto {
+  display: block;
+}
+
+/* ---------- .list-row (fila de <cc-movimiento>) ---------- */
+.list-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: var(--espacio-2) var(--espacio-3);
+  padding-block: var(--espacio-3);
+  border-bottom: 1px solid var(--color-borde-control);
+}
+
+.list-row__titulo {
+  font-weight: 600;
+}
+
+.list-row__lado {
+  display: grid;
+  justify-items: end;
+  gap: var(--espacio-1);
+}
+
+.list-row__monto {
+  font-size: var(--fuente-monto);
+  font-weight: 700;
+}
+
+.list-row__acciones {
+  grid-column: 1 / -1;
 }
 
 /* ---------- .chip (filtro con aria-pressed) ---------- */

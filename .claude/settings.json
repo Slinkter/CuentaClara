@@ -1,30 +1,34 @@
 {
   "permissions": {
-    "defaultMode": "default",
     "allow": [
       "Bash(git status)",
       "Bash(git diff *)",
       "Bash(git log *)",
       "Bash(node --test*)",
-      "Bash(node scripts/*)"
-    ],
-    "ask": [
-      "Bash(git commit *)",
-      "Bash(git add *)",
-      "Edit(./componentes.html)"
+      "Bash(node scripts/*)",
+      "mcp__claude-in-chrome__tabs_context_mcp"
     ],
     "deny": [
       "Bash(git push *)",
       "Bash(rm -rf *)",
       "Read(./.env)",
       "Read(./.env.*)"
-    ]
+    ],
+    "ask": [
+      "Bash(git commit *)",
+      "Bash(git add *)",
+      "Edit(./componentes.html)"
+    ],
+    "defaultMode": "default"
   },
   "hooks": {
     "UserPromptSubmit": [
       {
         "hooks": [
-          { "type": "command", "command": "node .claude/hooks/commit-convencion.js prompt" }
+          {
+            "type": "command",
+            "command": "node .claude/hooks/commit-convencion.js prompt"
+          }
         ]
       }
     ],
@@ -32,7 +36,10 @@
       {
         "matcher": "Bash",
         "hooks": [
-          { "type": "command", "command": "node .claude/hooks/commit-convencion.js validar" }
+          {
+            "type": "command",
+            "command": "node .claude/hooks/commit-convencion.js validar"
+          }
         ]
       }
     ],
@@ -40,7 +47,10 @@
       {
         "matcher": "Edit|Write",
         "hooks": [
-          { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guardian-tokens.mjs\"" }
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guardian-tokens.mjs\""
+          }
         ]
       }
     ]
