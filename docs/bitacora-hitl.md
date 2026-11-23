@@ -1,0 +1,1 @@
+| # | Fecha / Paso | Punto de control (Plan/Diff/Verificación) | Qué propuso la IA | Decisión (✏️ Corregir / ❌ Rechazar) | Regla / criterio y por qué | Acción aplicada |
