@@ -1,0 +1,18 @@
+{
+  "2026-10": [
+    { "categoria": "COMIDA", "limite_centimos": 60000 },
+    { "categoria": "TRANSPORTE", "limite_centimos": 20000 },
+    { "categoria": "VIVIENDA", "limite_centimos": 80000 },
+    { "categoria": "SERVICIOS", "limite_centimos": 15000 },
+    { "categoria": "OCIO", "limite_centimos": 15000 },
+    { "categoria": "OTROS", "limite_centimos": 10000 }
+  ],
+  "2026-11": [
+    { "categoria": "COMIDA", "limite_centimos": 60000 },
+    { "categoria": "TRANSPORTE", "limite_centimos": 20000 },
+    { "categoria": "VIVIENDA", "limite_centimos": 80000 },
+    { "categoria": "SERVICIOS", "limite_centimos": 15000 },
+    { "categoria": "OCIO", "limite_centimos": 15000 },
+    { "categoria": "OTROS", "limite_centimos": 10000 }
+  ]
+}
