@@ -42,3 +42,8 @@ Cualquier punto que salga en **No cumple** lo corriges con una iteración y lo a
 | 12  | `Presupuesto` muestra **límite por cada categoría** (no un tope global inventado) y se lee de un vistazo                                       | H6 / H7 / HU-03  | `[ ]`  | `[x ]` |
 
 **Cómo usarlo:** revisa tu versión 1 contra los 12 puntos (`Rev. 1`), haz tus 1–2 iteraciones en Figma Make para arreglar lo que falló, y vuelve a marcar `Rev. 2` buscando llegar a **12/12**.
+
+## Enlaces de Figma
+
+- https://steep-broom-03071298.figma.site/movimientos.html
+- https://coin-relume-94811004.figma.site/
