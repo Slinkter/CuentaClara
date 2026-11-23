@@ -28,6 +28,8 @@ Este documento explica qué principios de UX guían el diseño de las tres panta
 - **`registrar.html`:** `Guardar movimiento` ocupa todo el ancho y queda en la zona inferior. Mide `48 px` de alto. Los inputs usan `font-size ≥ 1rem`.
 - Todas las áreas táctiles cumplen `≥ 44 px` (HU01-8) y no hay scroll horizontal a `360 px`.
 
+**Cómo se comprueba.** A `360 px`, el botón primario está pegado abajo, mide `48 px` (DevTools, computed height) y se alcanza con el pulgar. Cada fila de la lista cambia de fondo al tocarla en toda su área.
+
 **Resultado.** Diego registra un gasto sin cambiar de mano ni apuntar con precisión.
 
 ---
@@ -43,6 +45,8 @@ Este documento explica qué principios de UX guían el diseño de las tres panta
 - **Error:** alerta `role="alert"` con botón `Reintentar`.
 - **Confirmación (`registrar.html`):** al guardar o eliminar aparece un mensaje en `role="status"` con opción de volver a `movimientos.html` o registrar otro.
 - **Presupuesto (`presupuesto.html`):** al llegar al `80 %` se lee "Cerca del límite". Al pasar el `100 %` se lee "Te pasaste por S/ X", con la diferencia real. El aviso va en texto con ícono o badge, no solo en color. Las barras usan `role="progressbar"` con `aria-valuenow`.
+
+**Cómo se comprueba.** Con `?fallo=movimientos` y `?fallo=presupuesto` aparece la alerta con `Reintentar`. Al filtrar una categoría sin datos aparece el estado vacío con su botón. En `presupuesto.html`, una categoría con `S/ 170.00` de `S/ 200` muestra "Cerca del límite", y una con `S/ 645.50` de `S/ 600` muestra "Te pasaste por S/ 45.50".
 
 **Resultado.** Diego siempre ve en qué estado está la app y cuánto le queda por categoría.
 
@@ -65,6 +69,8 @@ Este documento explica qué principios de UX guían el diseño de las tres panta
 - **Validación inline:** cada error aparece junto a su campo (`aria-invalid="true"`, `aria-describedby`, `aria-live="polite"`) y no borra lo que Diego escribió. El foco pasa al primer campo con error.
 - **Eliminación con confirmación en la página:** "¿Eliminar este movimiento?" con `Sí, eliminar` y `Cancelar`. No usa `window.confirm()`. Al cancelar o pulsar `Escape`, el foco vuelve al botón `Eliminar`.
 
+**Cómo se comprueba.** En `registrar.html`: escribe 61 caracteres y el contador pasa de `60/60` y marca error sin borrar el texto. Prueba una fecha de hace 61 días y un monto de `10 000.01`: ambos muestran error junto al campo. Abre `registrar.html#/editar/<id>` de un movimiento del mes pasado: aparece la alerta y no se puede guardar. Pulsa `Eliminar` y `Escape`: el foco vuelve al botón.
+
 **Resultado.** Los errores comunes se evitan antes de ocurrir. Los que ocurren se corrigen sin reescribir el formulario.
 
 ---
@@ -78,6 +84,8 @@ Este documento explica qué principios de UX guían el diseño de las tres panta
 - Las categorías son fijas y pocas: `6` de gasto (`Comida`, `Transporte`, `Vivienda`, `Servicios`, `Ocio`, `Otros`) y `2` de ingreso (`Trabajo`, `Otros ingresos`).
 - No hay texto libre para categorías. El selector de `registrar.html` muestra solo las del tipo elegido.
 - El filtro de `movimientos.html` reutiliza las mismas categorías, más `Todas`.
+
+**Cómo se comprueba.** En `registrar.html`, cambia entre `Gasto` e `Ingreso`: el selector muestra `6` y `2` opciones respectivamente. En `movimientos.html`, los chips son `Todas` más las `8` categorías.
 
 **Resultado.** Elegir categoría toma un toque, y registrar un movimiento toma segundos.
 
