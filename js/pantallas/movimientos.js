@@ -145,6 +145,7 @@ export function montarMovimientos({
           document.createElement("cc-movimiento")
         );
         fila.movimiento = m;
+        fila.urlEditar = rutas.editar(m.id); // [HU01-5] Editar es un enlace.
         fila.puedeModificar = puedeModificarMovimiento(m, diaPintado); // [HU01-5]
         const item = document.createElement("li");
         item.append(fila);
@@ -251,9 +252,6 @@ export function montarMovimientos({
   });
 
   // [HU01-5] Eventos de <cc-movimiento>.
-  raiz.addEventListener("cc-editar", (e) => {
-    location.assign(rutas.editar(/** @type {CustomEvent} */ (e).detail.id));
-  });
   raiz.addEventListener("cc-solicitar-eliminar", (e) => {
     pedirConfirmacion(/** @type {HTMLElement} */ (e.target), /** @type {CustomEvent} */ (e).detail);
   });

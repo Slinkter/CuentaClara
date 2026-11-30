@@ -63,6 +63,7 @@
     function agregarMovimiento(contenedor, movimiento) {
       const el = document.createElement("cc-movimiento");
       el.movimiento = movimiento;
+      el.urlEditar = `registrar.html#/editar/${encodeURIComponent(movimiento.id)}`;
       el.puedeModificar = puedeModificarMovimiento(movimiento, HOY);
       contenedor.append(el);
     }
@@ -88,7 +89,7 @@
     }
 
     const log = document.getElementById("log");
-    for (const nombre of ["cc-editar", "cc-solicitar-eliminar", "cc-editar-limite"]) {
+    for (const nombre of ["cc-solicitar-eliminar", "cc-editar-limite"]) {
       document.addEventListener(nombre, (e) => {
         document.getElementById("log-vacio")?.remove();
         const li = document.createElement("li");

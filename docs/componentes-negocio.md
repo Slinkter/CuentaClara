@@ -17,6 +17,7 @@ Archivo: `js/componentes/cc-movimiento.js`. Se usa en `movimientos.html` (HU-01)
 | Propiedad | Tipo | Descripción |
 |---|---|---|
 | `movimiento` | `Movimiento` | Ver `js/modelos/tipos.js`. |
+| `urlEditar` | `string` | Destino del enlace `Editar`: la pantalla pasa `rutas.editar(id)`. |
 | `puedeModificar` | `boolean` | La calcula la pantalla con `puedeModificarMovimiento(movimiento, hoy)`. Por defecto `false`. |
 
 ### Render
@@ -27,14 +28,13 @@ Archivo: `js/componentes/cc-movimiento.js`. Se usa en `movimientos.html` (HU-01)
 | Meta | Etiqueta de la categoría y fecha legible (`05/11/2026`). |
 | Etiqueta de tipo | `.badge` con el texto `Gasto` o `Ingreso`. El tipo se entiende sin color. |
 | Monto | Con signo: `-S/ 18.50` para gasto, `+S/ 1 200.00` para ingreso. |
-| Acciones (si `puedeModificar`) | Botón `Editar` y botón `Eliminar`, con `aria-label` que incluye la descripción (`Eliminar Menú ejecutivo`). |
+| Acciones (si `puedeModificar`) | Enlace `Editar` a `urlEditar` y botón `Eliminar`, con `aria-label` que incluye la descripción (`Eliminar Menú ejecutivo`). |
 | Solo lectura (si no) | Texto `Solo lectura (mes anterior)`. Sin botones. |
 
 ### Salidas
 
 | Evento | `detail` | Cuándo |
 |---|---|---|
-| `cc-editar` | `{ id }` | Clic en `Editar`. La pantalla navega a `registrar.html#/editar/<id>`. |
 | `cc-solicitar-eliminar` | `{ id, descripcion }` | Clic en `Eliminar`. La pantalla muestra la confirmación en la página; el componente no borra nada. |
 
 ## `<cc-barra-presupuesto>`

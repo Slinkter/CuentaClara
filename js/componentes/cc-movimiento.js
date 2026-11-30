@@ -12,6 +12,7 @@ export class CcMovimiento extends HTMLElement {
   /** @type {Movimiento | null} */
   #movimiento = null;
   #puedeModificar = false;
+  #urlEditar = "";
 
   /** @returns {Movimiento | null} */
   get movimiento() {
@@ -33,6 +34,16 @@ export class CcMovimiento extends HTMLElement {
     this.#dibujar();
   }
 
+  /** @returns {string} */
+  get urlEditar() {
+    return this.#urlEditar;
+  }
+
+  set urlEditar(valor) {
+    this.#urlEditar = valor;
+    this.#dibujar();
+  }
+
   connectedCallback() {
     this.addEventListener("click", this.#alHacerClic);
     this.#dibujar();
@@ -47,7 +58,6 @@ export class CcMovimiento extends HTMLElement {
     const boton = /** @type {HTMLElement | null} */ (/** @type {Element} */ (e.target).closest("button[data-accion]"));
     const m = this.#movimiento;
     if (!boton || !m || !this.#puedeModificar) return;
-    if (boton.dataset.accion === "editar") emitir(this, "cc-editar", { id: m.id });
     if (boton.dataset.accion === "eliminar") emitir(this, "cc-solicitar-eliminar", { id: m.id, descripcion: m.descripcion });
   };
 
@@ -62,7 +72,7 @@ export class CcMovimiento extends HTMLElement {
     const monto = `${esGasto ? "-" : "+"}${formatearSoles(m.monto)}`;
     const acciones = this.#puedeModificar
       ? `<div class="list-row__acciones cluster">
-          <button class="btn btn--secondary" type="button" data-accion="editar" aria-label="Editar ${esc(m.descripcion)}">Editar</button>
+          <a class="btn btn--secondary" href="${esc(this.#urlEditar)}" aria-label="Editar ${esc(m.descripcion)}">Editar</a>
           <button class="btn btn--danger" type="button" data-accion="eliminar" aria-label="Eliminar ${esc(m.descripcion)}">Eliminar</button>
         </div>`
       : `<p class="list-row__acciones texto-secundario">Solo lectura (mes anterior)</p>`;
