@@ -9,6 +9,11 @@
   <style>
     /* [HU02-9] El foco no queda tapado por .action-bar ni .app-nav (WCAG 2.4.11). */
     html { scroll-padding-block-end: calc(var(--nav-alto) + var(--btn-alto) + var(--espacio-6)); }
+    /* 6rem más (el alto de la descripción): Chrome solo desplaza hasta mostrar el cursor, no todo el textarea.
+       Solo en pantallas altas: con poca altura (horizontal, zoom 400 %) casi no quedaría área visible. */
+    @media (min-height: 36rem) {
+      html { scroll-padding-block-end: calc(var(--nav-alto) + var(--btn-alto) + var(--espacio-6) + 6rem); }
+    }
 
     main { padding-block-start: var(--espacio-4); }
 
