@@ -119,17 +119,47 @@ Entrega tabla `criterio · cumple / no cumple / no verificado · evidencia (arch
 
 ### Prompt
 
-_Pendiente: pegar aquí el prompt usado._
+```
+### [1 · OBJETIVO]
+Ejecutar completamente la historia HU-03 (Presupuesto por categoría) siguiendo el paquete SDD aprobado para dejar `presupuesto.html` y `js/pantallas/presupuesto.js` funcionando con todos los requisitos R1..Rn y avisos textuales al 80 % y >100 %.
+
+### [2 · CONTEXTO]
+- `@specs/hu-03/spec.md`
+- `@specs/hu-03/plan.md`
+- `@specs/hu-03/tasks.md`
+- `@js/componentes/cc-barra-presupuesto.js`
+- `@js/estado/presupuesto.js`
+- `@js/estado/store.js`
+- `@js/rutas.js`
+- `@js/api/cuentaclara-api.js`
+
+### [3 · RESTRICCIONES]
+- Seguir estrictamente el orden de `specs/hu-03/tasks.md`, marcando cada tarea completada (`[x]`).
+- No modificar archivos de HU-01 ni HU-02 salvo que `specs/hu-03/plan.md` indique algún enlace de navegación.
+- No modificar ni debilitar tests existentes; no tocar `styles/tokens.css`.
+- Crear `specs/hu-03/decisiones.md` con tabla `Tarea | Decisión | Por qué | ¿La persona la acepta?` registrando cualquier decisión tomada durante la ejecución que no estuviera cerrada en `spec.md`/`plan.md`.
+
+### [4 · TERMINADO + VERIFICACIÓN]
+- Todas las tareas técnicas de `specs/hu-03/tasks.md` marcadas `[x]`.
+- `node --test` 100 % en verde tras cada tarea y al final.
+- Subagente `revisor-a11y` ejecutado sobre `presupuesto.html` sin hallazgos `"No cumple"`.
+
+### [5 · FORMA DE TRABAJO]
+Ejecuta una tarea de `tasks.md` a la vez, verifica antes de pasar a la siguiente y detente si una tarea falla 2 veces seguidas o requiere una decisión fuera del spec.
+
+### [6 · REPORTE]
+Entrega tabla `requisito (R1..Rn) · cumple / no cumple / no verificado · evidencia (archivo:línea)`, resumen de `specs/hu-03/decisiones.md` y lista de pruebas manuales pendientes (incluyendo `?fallo=presupuesto`, `2026-11` con Transporte 85 % y Comida 107.6 %, edición de límite y `360 px`). No hagas commit todavía.
+```
 
 ### Evaluación (0–12)
 
 | Bloque | Puntaje (0–2) | Observación |
 |---|:-:|---|
-| 1 · Objetivo | | |
-| 2 · Contexto | | |
-| 3 · Restricciones | | |
-| 4 · Terminado + verificación | | |
-| 5 · Forma de trabajo | | |
-| 6 · Reporte | | |
-| Penalidad por repetir `CLAUDE.md` | | |
-| **Total** | **/12** | |
+| 1 · Objetivo | 2 | Una frase con la HU, los 2 entregables y los umbrales de aviso. |
+| 2 · Contexto | 2 | Paquete SDD y módulos a reutilizar con `@`. |
+| 3 · Restricciones | 2 | Orden de tareas, límites de archivos y registro de decisiones. |
+| 4 · Terminado + verificación | 2 | Tareas marcadas, `node --test` y `revisor-a11y`. |
+| 5 · Forma de trabajo | 2 | Una tarea a la vez, con verificación y condiciones de parada. |
+| 6 · Reporte | 2 | Tabla con evidencia, resumen de decisiones, pruebas manuales y sin commit. |
+| Penalidad por repetir `CLAUDE.md` | 0 | Sin penalidad. |
+| **Total** | **12/12** | |

@@ -92,6 +92,33 @@ svg {
   font-size: var(--fuente-pequena);
 }
 
+/* Sin esto, las clases que fijan display (.cluster, .mes, .list-row) anulan el atributo hidden. */
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Selector de mes: etiqueta arriba y los dos enlaces debajo, para caber en 360 px ---------- */
+.mes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "actual actual" "anterior siguiente";
+  gap: var(--espacio-2);
+}
+
+.mes__actual {
+  grid-area: actual;
+  text-align: center;
+  font-weight: 700;
+}
+
+.mes__anterior {
+  grid-area: anterior;
+}
+
+.mes__siguiente {
+  grid-area: siguiente;
+}
+
 /* ---------- Primitivas de layout ---------- */
 .container {
   width: 100%;

@@ -33,6 +33,7 @@
  * @property {number} porcentaje 0 o más. Más de 100 significa excedido.
  * @property {"normal" | "cerca" | "excedido"} estado
  * @property {string} avisoTexto "", "Cerca del límite" o "Te pasaste por S/ X".
+ * @property {boolean} definido true si hay registro de límite, aunque sea 0.
  */
 
 /**

@@ -48,6 +48,7 @@ No viaja por la API. Lo calcula la lógica (Capa 3) a partir de gastos y límite
 | `gastado` | Suma de gastos del mes en esa categoría, en soles. |
 | `porcentaje` | `gastado / limite × 100`. Si `limite` es `0`, no aplica. |
 | `estado` | `"normal"` (< 80 %), `"cerca"` (80 % a 100 %), `"excedido"` (> 100 %). |
+| `definido` | `true` si hay registro de límite, aunque sea `0`. Distingue un `0` guardado de la falta de registro. No viaja por la API. |
 
 ## Errores
 
