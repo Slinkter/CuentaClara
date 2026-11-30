@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movimientos · CuentaClara</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <style>
+    /* [HU01-8] El foco no queda tapado por .action-bar ni .app-nav (WCAG 2.4.11). */
+    html { scroll-padding-block-end: calc(var(--nav-alto) + var(--btn-alto) + var(--espacio-6)); }
+
+    /* Selector de mes: etiqueta arriba y los dos enlaces debajo, para caber en 360 px. */
+    .mes { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "actual actual" "anterior siguiente"; gap: var(--espacio-2); }
+    .mes__actual { grid-area: actual; text-align: center; font-weight: 700; }
+    .mes__anterior { grid-area: anterior; }
+    .mes__siguiente { grid-area: siguiente; }
+
+    .cifra { font-size: var(--fuente-monto); font-weight: 700; }
+    .movimientos { list-style: none; margin: 0; padding: 0; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#principal">Saltar al contenido</a>
+
+  <!-- [HU01-1] Nombre de la app -->
+  <header class="app-header">
+    <div class="container">
+      <span class="app-header__nombre">CuentaClara</span>
+    </div>
+  </header>
+
+  <main id="principal" class="container stack page-con-nav" tabindex="-1">
+    <h1>Movimientos</h1>
+    <!-- [HU01-1] Selector de mes -->
+    <nav class="mes" aria-label="Mes" data-zona="mes"></nav>
+    <!-- [HU01-2] Resumen del mes -->
+    <section class="stack stack--s" aria-label="Resumen del mes" data-zona="resumen" hidden></section>
+    <!-- [HU01-3] Filtro por categoría -->
+    <div class="cluster" role="group" aria-label="Filtrar por categoría" data-zona="filtros"></div>
+    <!-- [HU01-5] Resultado de eliminar -->
+    <p role="status" tabindex="-1" data-zona="aviso"></p>
+    <p class="texto-secundario" role="status" data-zona="conteo"></p>
+    <!-- [HU01-4] [HU01-6] Lista y estados de carga, vacío y error -->
+    <div data-zona="lista"></div>
+  </main>
+
+  <div class="action-bar">
+    <a class="btn btn--primary btn--block" href="registrar.html">+ Registrar gasto</a>
+  </div>
+
+  <!-- [HU01-1] Navegación principal -->
+  <nav class="app-nav" aria-label="Principal">
+    <a href="movimientos.html" aria-current="page">Movimientos</a>
+    <a href="registrar.html">Registrar</a>
+    <a href="presupuesto.html">Presupuesto</a>
+  </nav>
+
+  <script type="module">
+    import { montarMovimientos } from "./js/pantallas/movimientos.js";
+
+    montarMovimientos();
+  </script>
+</body>
+</html>

@@ -62,20 +62,54 @@ Al terminar, entrega tabla `criterio · cumple / no cumple / no verificado · ev
 
 ### Prompt
 
-_Pendiente: pegar aquí el prompt usado._
+```
+### [1 · OBJETIVO]
+Implementar HU-01 (Movimientos del mes) creando `movimientos.html` y `js/pantallas/movimientos.js`, conectando rutas hash, estado, API simulada y el componente `<cc-movimiento>`.
+
+### [2 · CONTEXTO]
+- `@docs/historias-de-usuario.md` (sección HU-01, criterios HU01-1 a HU01-8)
+- `@docs/wireframes/01-movimientos.png`
+- `@docs/design-system.md`
+- `@js/rutas.js`
+- `@js/estado/store.js`
+- `@js/estado/movimientos.js`
+- `@js/logica/movimientos.js`
+- `@js/api/cuentaclara-api.js`
+- `@js/componentes/cc-movimiento.js`
+
+### [3 · RESTRICCIONES]
+- Crear únicamente `movimientos.html` y `js/pantallas/movimientos.js`. No modificar tests existentes ni `styles/tokens.css`.
+- `movimientos.html` es solo armazón semántico (`skip-link`, `.app-header`, `.app-nav` inferior, `.action-bar` con enlace `+ Registrar gasto` hacia `rutas.registrar()`, `<main>` con zonas vacías y un `<script type="module">` de menos de 10 líneas llamando `montarMovimientos()`).
+- En `js/pantallas/movimientos.js`: exportar `montarMovimientos({ raiz, api, hoy })`. Leer mes y categoría desde `location.hash` con `leerRutaMovimientos()`; si el hash es inválido o vacío, corregirlo con `history.replaceState` hacia la URL canónica (`movimientos.html#/YYYY-MM` o `#/YYYY-MM/comida`). Escuchar `hashchange`.
+- Incluir selector de mes (`Mes anterior` / `etiquetaMes` / `Mes siguiente` con `desplazarMes`), resumen de gastos, ingresos y balance (más subtotal si hay filtro activo), chips de filtro (`Todas` + las 8 categorías con `aria-pressed`) y lista renderizada con `<cc-movimiento>` pasando `puedeModificarMovimiento(m, hoy)`.
+- Escuchar `cc-editar` (navega a `rutas.editar(id)`) y `cc-solicitar-eliminar` (muestra confirmación visible en la página con botones `Sí, eliminar` y `Cancelar`; `Escape` cancela y devuelve el foco al botón origen).
+- Soportar los estados `cargando` (skeleton + `aria-busy`), `vacio` (botón `Ver todas las categorías` o enlace `Registrar movimiento`) y `error` (detectando `?fallo=movimientos` en la URL, con alerta `role="alert"` y botón `Reintentar`).
+- Reutilizar clases existentes de `styles/components.css`; si hace falta algún estilo exclusivo de esta página, ponerlo en `<style>` usando solo tokens.
+
+### [4 · TERMINADO + VERIFICACIÓN]
+- Todos los criterios `HU01-1` a `HU01-8` cumplidos y marcados con comentarios `<!-- [HU01-n] -->` o `// [HU01-n]`.
+- `node --test` 100 % en verde.
+- Subagente `revisor-a11y` ejecutado sobre `movimientos.html` sin hallazgos `"No cumple"`.
+
+### [5 · FORMA DE TRABAJO]
+Presenta primero el plan (flujo `ruta → acciones → store → pintar → eventos`, estructura HTML y tabla `criterio → implementación`) y espera mi aprobación. Luego crea `movimientos.html` y `js/pantallas/movimientos.js` uno por uno.
+
+### [6 · REPORTE]
+Entrega tabla `criterio · cumple / no cumple / no verificado · evidencia (archivo:línea)` y lista exacta de pruebas manuales (probar `movimientos.html#/2026-11/comida`, recargar `F5`, botón Atrás, `2026-10` solo lectura, `?fallo=movimientos`, `360 px` y teclado). Propón el commit `[ADD] - HU-01: ...` y espera mi aprobación.
+```
 
 ### Evaluación (0–12)
 
 | Bloque | Puntaje (0–2) | Observación |
 |---|:-:|---|
-| 1 · Objetivo | | |
-| 2 · Contexto | | |
-| 3 · Restricciones | | |
-| 4 · Terminado + verificación | | |
-| 5 · Forma de trabajo | | |
-| 6 · Reporte | | |
-| Penalidad por repetir `CLAUDE.md` | | |
-| **Total** | **/12** | |
+| 1 · Objetivo | 2 | Una frase con la pantalla, los 2 archivos y las piezas a conectar. |
+| 2 · Contexto | 2 | HU, wireframe, design system y módulos a reutilizar con `@`. |
+| 3 · Restricciones | 2 | Límite de archivos, armazón HTML, ruta, eventos y estados. |
+| 4 · Terminado + verificación | 2 | Criterios `HU01-1` a `HU01-8`, `node --test` y `revisor-a11y`. |
+| 5 · Forma de trabajo | 2 | Plan primero, aprobación y archivos uno por uno. |
+| 6 · Reporte | 2 | Tabla con evidencia, pruebas manuales y commit propuesto. |
+| Penalidad por repetir `CLAUDE.md` | 0 | Sin penalidad. |
+| **Total** | **12/12** | |
 
 ---
 
