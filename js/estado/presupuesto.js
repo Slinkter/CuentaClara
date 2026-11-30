@@ -53,6 +53,7 @@ export async function guardarPresupuestos(store, api, mes, lista) {
     const codigo = /** @type {any} */ (e)?.codigo ?? "ERROR_INTERNO";
     return { ok: false, error: { codigo, mensaje: mensajeDe(e) } };
   }
-  await cargarPresupuesto(store, api, mes);
+  // Si Diego cambió de mes mientras se guardaba, recargar pisaría el mes nuevo.
+  if (store.obtener().mes === mes) await cargarPresupuesto(store, api, mes);
   return { ok: true };
 }

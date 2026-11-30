@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presupuesto · CuentaClara</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <style>
+    /* [HU03-7] El foco no queda tapado por .app-nav (WCAG 2.4.11). */
+    html { scroll-padding-block-end: calc(var(--nav-alto) + var(--espacio-6)); }
+
+    /* Carga y error ocupan las dos columnas de .split. */
+    .split > .state { grid-column: 1 / -1; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#principal">Saltar al contenido</a>
+
+  <header class="app-header">
+    <div class="container">
+      <span class="app-header__nombre">CuentaClara</span>
+    </div>
+  </header>
+
+  <main id="principal" class="container stack page-con-nav" tabindex="-1">
+    <h1>Presupuesto</h1>
+    <!-- [HU03-1] Selector de mes -->
+    <nav class="mes" aria-label="Mes" data-zona="mes"></nav>
+    <!-- [HU03-4] Resultado de guardar. Fuera de la lista: no se destruye al redibujar. -->
+    <p role="status" data-zona="aviso"></p>
+    <!-- [HU03-5] Texto de carga -->
+    <p class="texto-secundario" role="status" data-zona="carga"></p>
+    <p class="alert" data-zona="solo-lectura" hidden>Este mes es de solo lectura. Los límites solo se editan en el mes en curso.</p>
+    <!-- [HU03-5] Mes sin límites -->
+    <div role="status"><p class="alert" data-zona="vacio" hidden></p></div>
+    <!-- [HU03-2] 6 categorías de gasto; carga y error -->
+    <section class="stack stack--s" aria-labelledby="t-limites">
+      <h2 id="t-limites">Límites por categoría</h2>
+      <div class="split" data-zona="lista"></div>
+    </section>
+  </main>
+
+  <nav class="app-nav" aria-label="Principal">
+    <a href="movimientos.html">Movimientos</a>
+    <a href="registrar.html">Registrar</a>
+    <a href="presupuesto.html" aria-current="page">Presupuesto</a>
+  </nav>
+
+  <script type="module">
+    import { montarPresupuesto } from "./js/pantallas/presupuesto.js";
+
+    montarPresupuesto();
+  </script>
+</body>
+</html>

@@ -154,3 +154,33 @@ test("guardarPresupuestos: un límite inválido devuelve VALIDACION y no cambia 
   assert.equal(res.error?.codigo, "VALIDACION");
   assert.equal(store.obtener().resumenes.find((r) => r.categoria === "comida")?.limite, 600);
 });
+
+test("guardarPresupuestos: cambiar de mes antes de la respuesta conserva el mes nuevo", async () => {
+  const base = nuevaApi();
+  /** @type {() => void} */
+  let responder = () => {};
+  const api = {
+    ...base,
+    guardarPresupuestos: (/** @type {string} */ mes, /** @type {any[]} */ lista) =>
+      new Promise((resolver) => (responder = () => resolver(base.guardarPresupuestos(mes, lista)))),
+  };
+  const store = crearStore(estadoInicialPresupuesto);
+  await cargarPresupuesto(store, api, "2026-11");
+  const guardado = guardarPresupuestos(store, api, "2026-11", [{ categoria: "comida", limite: 700 }]);
+  await cargarPresupuesto(store, api, "2026-10");
+  responder();
+  assert.deepEqual(await guardado, { ok: true });
+  assert.equal(store.obtener().mes, "2026-10");
+  assert.equal(store.obtener().resumenes.find((r) => r.categoria === "comida")?.gastado, 450);
+});
+
+test("guardarPresupuestos: guardar una categoría conserva los otros 5 límites", async () => {
+  const api = nuevaApi();
+  const store = crearStore(estadoInicialPresupuesto);
+  await cargarPresupuesto(store, api, "2026-11");
+  await guardarPresupuestos(store, api, "2026-11", [{ categoria: "ocio", limite: 0 }]);
+  assert.deepEqual(
+    store.obtener().resumenes.map((r) => r.limite),
+    [600, 200, 800, 150, 0, 100],
+  );
+});

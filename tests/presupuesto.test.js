@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-import { calcularEstadoPresupuesto, resumenPresupuestosDelMes } from "../js/logica/presupuesto.js";
+import { calcularEstadoPresupuesto, porcentajeTruncado, resumenPresupuestosDelMes, validarLimite } from "../js/logica/presupuesto.js";
 import { aMovimientos, aPresupuestos } from "../js/contratos/mapeadores.js";
 
 /** @param {string} ruta */
@@ -84,4 +84,44 @@ test("resumenPresupuestosDelMes: ignora ingresos y una categoría sin límite qu
   assert.equal(ocio?.limite, 0);
   assert.equal(ocio?.estado, "normal");
   assert.equal(resumenes.reduce((s, r) => s + r.gastado, 0), 30);
+});
+
+test("porcentajeTruncado: trunca a 1 decimal, no redondea", () => {
+  const casos = [
+    [645.5, 600, 107.5],
+    [170, 200, 85],
+    [159.92, 200, 79.9],
+    [160, 200, 80],
+    [200, 200, 100],
+    [200.01, 200, 100],
+    [89, 150, 59.3],
+    [65, 150, 43.3],
+    [0.57, 100, 0.5], // 0.57 * 100 en coma flotante da 56.999…
+    [50, 0, 0],
+  ];
+  for (const [gastado, limite, esperado] of casos) {
+    assert.equal(porcentajeTruncado(gastado, limite), esperado, `${gastado}/${limite}`);
+  }
+});
+
+test("validarLimite: acepta de 0 a 10 000 con hasta 2 decimales", () => {
+  for (const [texto, limite] of /** @type {[string, number][]} */ ([
+    ["0", 0], ["0.5", 0.5], ["600", 600], ["600.25", 600.25], ["10000", 10000], ["10 000", 10000],
+  ])) {
+    assert.deepEqual(validarLimite(texto), { ok: true, limite }, texto);
+  }
+});
+
+test("validarLimite: rechaza con mensaje las entradas inválidas", () => {
+  for (const texto of ["", "   ", "-1", "10000.01", "12.345", "12,50", "abc"]) {
+    const r = validarLimite(texto);
+    assert.equal(r.ok, false, JSON.stringify(texto));
+    assert.ok(!r.ok && r.mensaje, JSON.stringify(texto));
+  }
+});
+
+test("resumenPresupuestosDelMes: 'definido' distingue un 0 guardado de la falta de registro", () => {
+  const resumenes = resumenPresupuestosDelMes([], [{ categoria: "comida", limite: 0 }]);
+  assert.equal(resumenes.find((r) => r.categoria === "comida")?.definido, true);
+  assert.equal(resumenes.find((r) => r.categoria === "ocio")?.definido, false);
 });

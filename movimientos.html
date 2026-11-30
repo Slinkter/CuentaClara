@@ -10,12 +10,6 @@
     /* [HU01-8] El foco no queda tapado por .action-bar ni .app-nav (WCAG 2.4.11). */
     html { scroll-padding-block-end: calc(var(--nav-alto) + var(--btn-alto) + var(--espacio-6)); }
 
-    /* Selector de mes: etiqueta arriba y los dos enlaces debajo, para caber en 360 px. */
-    .mes { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "actual actual" "anterior siguiente"; gap: var(--espacio-2); }
-    .mes__actual { grid-area: actual; text-align: center; font-weight: 700; }
-    .mes__anterior { grid-area: anterior; }
-    .mes__siguiente { grid-area: siguiente; }
-
     .cifra { font-size: var(--fuente-monto); font-weight: 700; }
     .movimientos { list-style: none; margin: 0; padding: 0; }
   </style>

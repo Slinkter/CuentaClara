@@ -45,18 +45,34 @@ Archivo: `js/componentes/cc-barra-presupuesto.js`. Se usa en `presupuesto.html` 
 
 | Propiedad | Tipo | Descripción |
 |---|---|---|
-| `resumen` | `ResumenPresupuesto` | `categoria`, `etiqueta`, `gastado`, `limite`, `porcentaje`, `estado` (`normal` \| `cerca` \| `excedido`) y `avisoTexto`. Lo calcula `resumenPresupuestosDelMes`. |
+| `resumen` | `ResumenPresupuesto` | `categoria`, `etiqueta`, `gastado`, `limite`, `porcentaje`, `estado` (`normal` \| `cerca` \| `excedido`), `avisoTexto` y `definido`. Lo calcula `resumenPresupuestosDelMes`. |
+| `editable` | `boolean` | Permite editar el límite. Por defecto `false` (solo lectura, sin botones). |
+| `editando` | `boolean` | Muestra el formulario dentro de la tarjeta. Solo tiene efecto con `editable`. Por defecto `false`. |
+| `guardando` | `boolean` | Deshabilita los botones, deja el campo en solo lectura y cambia `Guardar` por `Guardando…`. No redibuja. Vuelve a `false` al cambiar `editando`. |
+
+### Métodos
+
+Ninguno redibuja, así que lo escrito se conserva. Con `""` quitan el error.
+
+| Método | Efecto |
+|---|---|
+| `mostrarError(mensaje)` | Error del campo: `✖ mensaje` en la región `aria-live="polite"` y `aria-invalid="true"` en el campo. |
+| `mostrarErrorGuardado(mensaje)` | Error de la API: `✖ mensaje` en una alerta `role="alert"` dentro de la tarjeta. |
+
+El componente no mueve el foco: lo hace la pantalla.
 
 ### Render
 
 | Elemento | Contenido |
 |---|---|
 | Nombre | `etiqueta` de la categoría. |
-| Porcentaje | Redondeado: `108 %`. |
-| Barra | `.progress` con `role="progressbar"`, `aria-valuenow` (tope 100), `aria-valuemin="0"`, `aria-valuemax="100"` y `aria-label`. Si pasa de 100, añade `aria-valuetext` (`108 % del límite, excedido`). |
-| Montos | `S/ 645.50 de S/ 600.00`. Con `limite` 0: `Sin límite definido`. |
+| Porcentaje | Truncado a 1 decimal, sin `.0` (`porcentajeTruncado`): `107.5 %`, `85 %`. |
+| Barra | `.progress` con `role="progressbar"`, `aria-valuenow` (tope 100), `aria-valuemin="0"`, `aria-valuemax="100"` y `aria-label` (`Comida: 107.5 % del límite`). Si el estado es `excedido`, añade `aria-valuetext` (`107.5 % del límite, excedido`). |
+| Montos | `S/ 645.50 de S/ 600.00`. Con `limite` 0: `Sin límite definido` y `Gastado: S/ 25.00`. |
+| Restante | `Quedan S/ 30.00`, solo con `limite` mayor que 0 y sin exceso. El excedido va en el aviso. |
 | Aviso | `.badge` con ícono y texto, nunca solo color. |
-| Acción | Botón `Editar límite` con `aria-label` que incluye la categoría. |
+| Acción (si `editable` y no `editando`) | Botón `Editar límite` con `aria-label` que incluye la categoría. |
+| Edición (si `editable` y `editando`) | `<form novalidate>` con la etiqueta `Límite de Comida en soles (S/)`, campo `inputmode="decimal"` (id `limite-<categoria>`) y botones `Guardar` y `Cancelar`. El campo trae el límite si `definido`; si no, va vacío. Al redibujar conserva lo escrito. |
 
 | Estado | Umbral | Badge |
 |---|---|---|
@@ -69,6 +85,8 @@ Archivo: `js/componentes/cc-barra-presupuesto.js`. Se usa en `presupuesto.html` 
 | Evento | `detail` | Cuándo |
 |---|---|---|
 | `cc-editar-limite` | `{ categoria }` | Clic en `Editar límite`. |
+| `cc-guardar-limite` | `{ categoria, texto }` | Envío del formulario (`Guardar` o `Enter`). `texto` va sin validar; la pantalla usa `validarLimite`. |
+| `cc-cancelar-limite` | `{ categoria }` | Clic en `Cancelar`. `Escape` lo maneja la pantalla. |
 
 ## Utilidades
 

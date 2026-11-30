@@ -82,6 +82,7 @@
     const barras = document.getElementById("lista-barras");
     for (const categoria of ["ocio", "transporte", "comida"]) {
       const el = document.createElement("cc-barra-presupuesto");
+      el.editable = true;
       el.resumen = resumenes.find((r) => r.categoria === categoria);
       barras.append(el);
     }
