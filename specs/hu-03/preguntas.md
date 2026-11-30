@@ -4,7 +4,7 @@ Marca una opción por pregunta con `[x]`. Si ninguna te sirve, escribe tu decisi
 
 ## Hallazgos previos
 
-- **Wireframes intercambiados:** `docs/wireframes/03-presupuesto.png` muestra "Registrar movimiento". El wireframe de Presupuesto está en `docs/wireframes/02-registrar.png` y se usa como referencia. No se renombró ningún archivo.
+- **Wireframes intercambiados:** `docs/wireframes/03-presupuesto.png` muestra "Registrar movimiento". El wireframe de Presupuesto está en `docs/wireframes/02-registrar.png` y se usa como referencia. No se renombró ningún archivo en ese momento; después se intercambiaron los nombres y hoy cada archivo coincide con su contenido.
 - **Datos de prueba:** en `datos/`, para `2026-11`, Transporte lleva S/ 170.00 de S/ 200.00 (85 %) y Comida lleva S/ 645.50 de S/ 600.00. Los montos del wireframe son distintos y no se usarán como datos de prueba.
 
 ---

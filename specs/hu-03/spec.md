@@ -1,6 +1,6 @@
 # HU-03 · Presupuesto por categoría
 
-Spec de `presupuesto.html`. Requisitos de origen: `docs/historias-de-usuario.md` (HU03-1 a HU03-7). API: `docs/api/contrato-v1.md`. Wireframe de referencia: `docs/wireframes/02-registrar.png` (muestra Presupuesto; los nombres de `02` y `03` están intercambiados). El texto de esta spec prevalece sobre el wireframe.
+Spec de `presupuesto.html`. Requisitos de origen: `docs/historias-de-usuario.md` (HU03-1 a HU03-7). API: `docs/api/contrato-v1.md`. Wireframe de referencia: `docs/wireframes/03-presupuesto.png`. El texto de esta spec prevalece sobre el wireframe.
 
 ## 1. Problema y objetivo
 

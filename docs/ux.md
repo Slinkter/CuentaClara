@@ -9,7 +9,7 @@ Este documento explica qué principios de UX guían el diseño de las tres panta
 
 | Principio | Pantallas | Evidencia en pantalla | Criterios |
 |---|---|---|---|
-| Ley de Fitts | `movimientos.html`, `registrar.html` | Botones primarios (`+ Registrar`, `Guardar movimiento`) de `48 px` de alto, ancho completo, en la zona inferior del pulgar. Filas tocables con área amplia. | HU01-8, HU02-9 |
+| Ley de Fitts | `movimientos.html`, `registrar.html` | Botones primarios (`+ Registrar`, `Guardar movimiento`) de `48 px` de alto, ancho completo, en la zona inferior del pulgar. Botones de cada fila de `44 px` o más. | HU01-8, HU02-9 |
 | H1 · Visibilidad del estado del sistema (Nielsen) | `movimientos.html`, `presupuesto.html` | Skeleton + "Cargando…", estado vacío con acción, confirmación al guardar o eliminar, avisos de presupuesto en texto. | HU01-6, HU02-8, HU03-3, HU03-5 |
 | H5 · Prevención de errores + H9 · Recuperación de errores (Nielsen) | `registrar.html` | Contador `0/60`, fechas limitadas a 60 días, validación inline sin borrar lo escrito, bloqueo de meses pasados con explicación, confirmación en página antes de eliminar. | HU02-3 a HU02-8, HU01-5 |
 | Ley de Hick (extra) | `movimientos.html`, `registrar.html` | 6 categorías de gasto y 2 de ingreso fijas, sin texto libre. | HU02-2, HU01-3 |
@@ -24,11 +24,11 @@ Este documento explica qué principios de UX guían el diseño de las tres panta
 
 **Qué se aplica.**
 
-- **`movimientos.html`:** el botón primario `+ Registrar` tiene `48 px` de alto (mínimo exigido: `44 px`). Cada fila de movimiento es tocable en toda su área, no solo en el texto.
+- **`movimientos.html`:** el botón primario `+ Registrar` tiene `48 px` de alto (mínimo exigido: `44 px`). En las filas del mes en curso, `Editar` y `Eliminar` son botones de `44 px` o más.
 - **`registrar.html`:** `Guardar movimiento` ocupa todo el ancho y queda en la zona inferior. Mide `48 px` de alto. Los inputs usan `font-size ≥ 1rem`.
 - Todas las áreas táctiles cumplen `≥ 44 px` (HU01-8) y no hay scroll horizontal a `360 px`.
 
-**Cómo se comprueba.** A `360 px`, el botón primario está pegado abajo, mide `48 px` (DevTools, computed height) y se alcanza con el pulgar. Cada fila de la lista cambia de fondo al tocarla en toda su área.
+**Cómo se comprueba.** A `360 px`, el botón primario está pegado abajo, mide `48 px` (DevTools, computed height) y se alcanza con el pulgar. En cada fila del mes en curso, `Editar` y `Eliminar` miden al menos `44 px` de alto.
 
 **Resultado.** Diego registra un gasto sin cambiar de mano ni apuntar con precisión.
 
@@ -93,4 +93,4 @@ Este documento explica qué principios de UX guían el diseño de las tres panta
 
 ## Verificación
 
-La evidencia se contrasta con los wireframes (`docs/wireframes/01-movimientos.png`, `02-registrar.png`, `03-presupuesto.png`) y con los criterios de aceptación. Cuando existan los HTML, cada punto se comprueba en pantalla a `360 px`.
+La evidencia se contrasta con los wireframes (`docs/wireframes/01-movimientos.png`, `02-registrar.png`, `03-presupuesto.png`) y con los criterios de aceptación. Cada punto se comprueba en pantalla a `360 px`.

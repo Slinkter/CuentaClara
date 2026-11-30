@@ -52,7 +52,7 @@ usó y avisos
 
 ## HU-01 · Movimientos del mes (`movimientos.html`)
 
-**Enfoque:** AI-Augmented · **Estado:** Pendiente
+**Enfoque:** AI-Augmented · **Estado:** Completada
 
 > **Como** Diego,  
 > **quiero** ver la lista de mis gastos e ingresos del mes, filtrarlos por categoría y ver el total del mes,  
@@ -76,7 +76,7 @@ usó y avisos
 
 ## HU-02 · Registrar, editar y eliminar un movimiento (`registrar.html`)
 
-**Enfoque:** AI-Augmented · **Estado:** Pendiente
+**Enfoque:** AI-Augmented · **Estado:** Completada
 
 > **Como** Diego,  
 > **quiero** registrar un gasto o ingreso en segundos desde mi celular, y poder corregir o eliminar uno del mes en curso si me equivoqué,  
@@ -98,7 +98,7 @@ usó y avisos
 
 ## HU-03 · Presupuesto por categoría (`presupuesto.html`)
 
-**Enfoque:** AI-First (SDD en `specs/hu-03/`) · **Estado:** Pendiente
+**Enfoque:** AI-First (SDD en `specs/hu-03/`) · **Estado:** Completada
 
 > **Como** Diego,  
 > **quiero** definir un límite mensual para cada categoría de gasto y ver cuánto llevo consumido con avisos claros,  
