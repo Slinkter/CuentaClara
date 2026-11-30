@@ -172,3 +172,25 @@ test("modo fallo: solo el recurso indicado responde ERROR_INTERNO", async () => 
   assert.equal((await error(api2.listarPresupuestos("2026-11"))).codigo, "ERROR_INTERNO");
   assert.equal((await api2.listarMovimientos("2026-11")).length, 17);
 });
+
+test("obtenerMovimiento: devuelve el Modelo de cualquier mes; inexistente es NO_ENCONTRADO; respeta ?fallo", async () => {
+  const { api } = nuevaApi();
+  assert.equal((await api.obtenerMovimiento("mov_0009")).monto, 18.5);
+  assert.equal((await api.obtenerMovimiento("mov_0001")).fecha, "2026-10-01");
+  const noExiste = await error(api.obtenerMovimiento("mov_9999"));
+  assert.ok(noExiste instanceof ErrorDeApi);
+  assert.equal(noExiste.codigo, "NO_ENCONTRADO");
+
+  const { api: conFallo } = nuevaApi({ fallar: "movimientos" });
+  assert.equal((await error(conFallo.obtenerMovimiento("mov_0009"))).codigo, "ERROR_INTERNO");
+});
+
+test("crearMovimiento: un id eliminado no se reutiliza, ni con otra instancia sobre el mismo almacén", async () => {
+  const { api, almacen } = nuevaApi();
+  await api.eliminarMovimiento("mov_0024"); // el mayor de la semilla, borrado antes de crear nada
+  const primero = await api.crearMovimiento(entrada);
+  assert.equal(primero.id, "mov_0025");
+  await api.eliminarMovimiento(primero.id);
+  const otra = crearApi({ almacen, hoy: () => HOY });
+  assert.equal((await otra.crearMovimiento(entrada)).id, "mov_0026");
+});

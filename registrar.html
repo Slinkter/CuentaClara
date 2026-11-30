@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrar movimiento · CuentaClara</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <style>
+    /* [HU02-9] El foco no queda tapado por .action-bar ni .app-nav (WCAG 2.4.11). */
+    html { scroll-padding-block-end: calc(var(--nav-alto) + var(--btn-alto) + var(--espacio-6)); }
+
+    main { padding-block-start: var(--espacio-4); }
+
+    /* El fieldset que agrupa los campos no se ve; min-width: 0 evita el scroll horizontal a 360 px. */
+    .campos { min-width: 0; margin-inline: 0; padding: 0; border: 0; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#principal">Saltar al contenido</a>
+
+  <header class="app-header">
+    <div class="container">
+      <span class="app-header__nombre">CuentaClara</span>
+    </div>
+  </header>
+
+  <main id="principal" class="container stack page-con-nav" tabindex="-1">
+    <h1>Registrar movimiento</h1>
+
+    <!-- [HU02-6] Alerta de bloqueo o de error al cargar -->
+    <div data-zona="bloqueo"></div>
+    <p role="status" data-zona="carga"></p>
+    <div aria-hidden="true" data-zona="esqueleto" hidden>
+      <span class="skeleton"></span><span class="skeleton skeleton--corto"></span>
+    </div>
+
+    <!-- [HU02-1] Un solo formulario para crear y editar -->
+    <form id="form-movimiento" class="stack" novalidate>
+      <fieldset class="campos stack" data-zona="campos">
+        <!-- [HU02-2] Tipo -->
+        <fieldset class="segmented">
+          <legend>Tipo de movimiento</legend>
+          <label class="segmented__opcion">
+            <input class="segmented__input" type="radio" name="tipo" value="gasto" checked>
+            <span class="segmented__texto">Gasto</span>
+          </label>
+          <label class="segmented__opcion">
+            <input class="segmented__input" type="radio" name="tipo" value="ingreso">
+            <span class="segmented__texto">Ingreso</span>
+          </label>
+        </fieldset>
+
+        <!-- [HU02-3] [HU02-8] Monto -->
+        <div class="field">
+          <label class="field__label" for="monto">Monto en soles (S/)</label>
+          <input class="field__control" id="monto" name="monto" type="text" inputmode="decimal" autocomplete="off" aria-required="true" aria-describedby="monto-ayuda monto-error">
+          <p class="field__hint" id="monto-ayuda">Hasta S/ 10 000, máximo 2 decimales. Usa punto decimal.</p>
+          <p class="field__error" id="monto-error" aria-live="polite"></p>
+        </div>
+
+        <!-- [HU02-2] Categoría según el tipo -->
+        <div class="field">
+          <label class="field__label" for="categoria">Categoría</label>
+          <select class="field__control" id="categoria" name="categoria" aria-describedby="categoria-error"></select>
+          <p class="field__error" id="categoria-error" aria-live="polite"></p>
+        </div>
+
+        <!-- [HU02-4] Fecha -->
+        <div class="field">
+          <label class="field__label" for="fecha">Fecha</label>
+          <input class="field__control" id="fecha" name="fecha" type="date" aria-required="true" aria-describedby="fecha-ayuda fecha-error">
+          <p class="field__hint" id="fecha-ayuda">Hoy o hasta 60 días atrás.</p>
+          <p class="field__error" id="fecha-error" aria-live="polite"></p>
+        </div>
+
+        <!-- [HU02-5] Descripción sin maxlength: lo que sobra se marca como error, no se corta -->
+        <div class="field">
+          <label class="field__label" for="descripcion">Descripción</label>
+          <textarea class="field__control" id="descripcion" name="descripcion" aria-required="true" aria-describedby="descripcion-cuenta descripcion-error"></textarea>
+          <p class="field__count" id="descripcion-cuenta">0/60</p>
+          <p class="field__error" id="descripcion-error" aria-live="polite"></p>
+        </div>
+
+        <!-- [HU02-7] Eliminar, solo en modo edición -->
+        <div data-zona="eliminar" hidden>
+          <button class="btn btn--danger btn--block" type="button" data-accion="eliminar">Eliminar</button>
+        </div>
+      </fieldset>
+
+      <div data-zona="confirmacion"></div>
+      <div data-zona="error-envio"></div>
+    </form>
+
+    <!-- [HU02-8] Confirmación de éxito -->
+    <p role="status" tabindex="-1" data-zona="exito"></p>
+    <div data-zona="despues" hidden>
+      <div class="cluster">
+        <a class="btn btn--primary" data-zona="ver-movimientos" href="movimientos.html">Ver movimientos</a>
+        <button class="btn btn--secondary" type="button" data-accion="nuevo">Registrar otro</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- [HU02-9] Botón primario de 48 px en la zona del pulgar -->
+  <div class="action-bar">
+    <button class="btn btn--primary btn--block" type="submit" form="form-movimiento">Guardar movimiento</button>
+  </div>
+
+  <nav class="app-nav" aria-label="Principal">
+    <a href="movimientos.html">Movimientos</a>
+    <a href="registrar.html" aria-current="page">Registrar</a>
+    <a href="presupuesto.html">Presupuesto</a>
+  </nav>
+
+  <script type="module">
+    import { montarRegistrar } from "./js/pantallas/registrar.js";
+
+    montarRegistrar();
+  </script>
+</body>
+</html>

@@ -27,7 +27,7 @@ export function validarMovimiento(entrada, hoy) {
 
   const { monto } = entrada;
   if (typeof monto !== "number" || !Number.isFinite(monto)) {
-    error("monto", "Escribe un monto en soles.");
+    error("monto", "Escribe el monto con punto decimal y máximo 2 decimales, sin separar miles con punto (ej. 1500.50).");
   } else if (monto <= 0 || monto > MONTO_MAX) {
     error("monto", "El monto debe ser mayor que S/ 0 y hasta S/ 10 000.");
   } else if (Math.abs(monto * 100 - Math.round(monto * 100)) > 1e-9) {

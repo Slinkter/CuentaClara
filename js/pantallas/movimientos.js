@@ -1,7 +1,6 @@
 // @ts-check
 // Pantalla de movimientos del mes (HU-01). Flujo: ruta -> acciones -> store -> pintar -> eventos.
 import "../componentes/index.js";
-import { cargarSemilla, crearApi } from "../api/cuentaclara-api.js";
 import { cargarMes, eliminarMovimiento, estadoInicialMovimientos } from "../estado/movimientos.js";
 import { crearStore } from "../estado/store.js";
 import { calcularTotales, filtrarMovimientos, puedeModificarMovimiento } from "../logica/movimientos.js";
@@ -10,6 +9,7 @@ import { desplazarMes, leerRutaMovimientos, rutas } from "../rutas.js";
 import { etiquetaMes, hoyIso, mesDe } from "../utils/fecha.js";
 import { esc } from "../utils/html.js";
 import { formatearSoles } from "../utils/moneda.js";
+import { apiDelNavegador } from "./api-navegador.js";
 
 /** @typedef {import("../rutas.js").FiltroCategoria} FiltroCategoria */
 /** @typedef {import("../modelos/tipos.js").Movimiento} Movimiento */
@@ -22,43 +22,20 @@ const FILTROS = /** @type {{ id: FiltroCategoria, etiqueta: string }[]} */ ([
 ]);
 
 /**
- * [HU01-7] API simulada para el navegador. Se crea en la primera llamada: si la semilla falla,
- * el error llega a la pantalla y "Reintentar" vuelve a intentarlo.
- * @param {string} hoy YYYY-MM-DD.
- * @returns {ApiMovimientos}
- */
-function apiDelNavegador(hoy) {
-  /** @type {Promise<ReturnType<typeof crearApi>> | null} */
-  let promesa = null;
-  const obtener = () =>
-    (promesa ??= cargarSemilla()
-      .then((semillas) => {
-        // [HU01-6] ?fallo=movimientos fuerza el estado de error.
-        const fallo = new URLSearchParams(location.search).get("fallo");
-        const fallar = fallo === "movimientos" ? fallo : undefined;
-        return crearApi({ ...semillas, fallar, hoy: () => hoy, retardoMs: 300 });
-      })
-      .catch((e) => {
-        promesa = null;
-        throw e;
-      }));
-  return {
-    listarMovimientos: async (mes) => (await obtener()).listarMovimientos(mes),
-    eliminarMovimiento: async (id) => (await obtener()).eliminarMovimiento(id),
-  };
-}
-
-/**
  * @param {Object} [opciones]
  * @param {HTMLElement} [opciones.raiz] El <main> con las zonas data-zona.
- * @param {string} [opciones.hoy] YYYY-MM-DD.
+ * @param {string} [opciones.hoy] YYYY-MM-DD fija (pruebas). Sin ella se lee el día actual en cada uso.
  * @param {ApiMovimientos} [opciones.api]
  */
 export function montarMovimientos({
   raiz = /** @type {HTMLElement} */ (document.querySelector("main")),
-  hoy = hoyIso(),
-  api = apiDelNavegador(hoy),
+  hoy,
+  api = apiDelNavegador(() => hoy ?? hoyIso()),
 } = {}) {
+  // Una pestaña puede quedar abierta varios días: "hoy" no se guarda.
+  const hoyActual = () => hoy ?? hoyIso();
+  let diaPintado = hoyActual();
+
   const zona = (/** @type {string} */ nombre) =>
     /** @type {HTMLElement} */ (raiz.querySelector(`[data-zona="${nombre}"]`));
   const zonaMes = zona("mes");
@@ -127,6 +104,7 @@ export function montarMovimientos({
     const { estado, mes, movimientos } = store.obtener();
     const visibles = filtrarMovimientos(movimientos, categoria);
     confirmacion = null;
+    diaPintado = hoyActual();
     zonaLista.setAttribute("aria-busy", String(estado === "cargando"));
     // [HU01-6] El texto de carga va en la región role="status", fuera del contenedor aria-busy, para que se anuncie.
     zonaConteo.textContent =
@@ -167,7 +145,7 @@ export function montarMovimientos({
           document.createElement("cc-movimiento")
         );
         fila.movimiento = m;
-        fila.puedeModificar = puedeModificarMovimiento(m, hoy); // [HU01-5]
+        fila.puedeModificar = puedeModificarMovimiento(m, diaPintado); // [HU01-5]
         const item = document.createElement("li");
         item.append(fila);
         lista.append(item);
@@ -184,7 +162,7 @@ export function montarMovimientos({
 
   // [HU01-3] La URL es la fuente del mes y la categoría.
   function aplicarRuta() {
-    const ruta = leerRutaMovimientos(location.hash, mesDe(hoy));
+    const ruta = leerRutaMovimientos(location.hash, mesDe(hoyActual()));
     const canonico = hashDe(ruta.mes, ruta.categoria);
     // Un hash relativo conserva ?fallo= y no recarga la página.
     if (location.hash !== canonico) history.replaceState(null, "", canonico);
@@ -287,6 +265,11 @@ export function montarMovimientos({
   document.querySelector(".skip-link")?.addEventListener("click", (e) => {
     e.preventDefault();
     raiz.focus();
+  });
+
+  // Al volver a la pestaña en otro día cambian las acciones permitidas.
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && hoyActual() !== diaPintado) pintar();
   });
 
   store.suscribir(pintar);

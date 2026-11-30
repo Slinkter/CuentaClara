@@ -21,6 +21,8 @@ import { esMesIso, hoyIso, mesDe } from "../utils/fecha.js";
 
 export const CLAVE_MOVIMIENTOS = "cuentaclara.v1.movimientos";
 export const CLAVE_PRESUPUESTOS = "cuentaclara.v1.presupuestos";
+/** Mayor número de id usado: borrar un movimiento no libera su id. */
+export const CLAVE_ULTIMO_ID = "cuentaclara.v1.ultimo_id";
 
 /** Error con la forma del contrato: codigo, mensaje y detalles por campo (snake_case). */
 export class ErrorDeApi extends Error {
@@ -103,6 +105,10 @@ export function crearApi({
   leerMovimientos();
   leerPresupuestos();
 
+  /** @param {MovimientoDTO[]} lista @returns {number} */
+  const ultimoId = (lista) =>
+    Math.max(Number(almacen.getItem(CLAVE_ULTIMO_ID)) || 0, ...lista.map((m) => Number(m.id.replace("mov_", ""))));
+
   /** @param {"movimientos" | "presupuesto"} recurso */
   async function entrar(recurso) {
     if (retardoMs > 0) await new Promise((resolver) => setTimeout(resolver, retardoMs));
@@ -145,12 +151,21 @@ export function crearApi({
       return aMovimientos(delMes);
     },
 
+    /** Lee cualquier mes; la regla del mes en curso solo aplica al escribir. @param {string} id @returns {Promise<Movimiento>} */
+    async obtenerMovimiento(id) {
+      await entrar("movimientos");
+      const dto = leerMovimientos().find((m) => m.id === id);
+      if (!dto) throw new ErrorDeApi("NO_ENCONTRADO", "El movimiento no existe.", 404);
+      return aMovimiento(dto);
+    },
+
     /** @param {EntradaMovimiento} entrada @returns {Promise<Movimiento>} */
     async crearMovimiento(entrada) {
       await entrar("movimientos");
       exigirValido(entrada);
       const lista = leerMovimientos();
-      const siguiente = Math.max(0, ...lista.map((m) => Number(m.id.replace("mov_", "")))) + 1;
+      const siguiente = ultimoId(lista) + 1;
+      guardar(CLAVE_ULTIMO_ID, siguiente); // antes que la lista: si esta falla, solo queda un número sin usar
       const nuevo = { id: `mov_${String(siguiente).padStart(4, "0")}`, ...aCrearMovimientoDto(entrada), creado_en: hoy() };
       lista.push(/** @type {MovimientoDTO} */ (nuevo));
       guardar(CLAVE_MOVIMIENTOS, lista);
@@ -173,6 +188,7 @@ export function crearApi({
       await entrar("movimientos");
       const lista = leerMovimientos();
       const i = exigirModificable(lista, id);
+      guardar(CLAVE_ULTIMO_ID, ultimoId(lista)); // el id que se borra queda registrado como usado
       lista.splice(i, 1);
       guardar(CLAVE_MOVIMIENTOS, lista);
     },

@@ -18,7 +18,7 @@ API simulada en `js/api/cuentaclara-api.js`. Las pantallas no usan `localStorage
 
 | Campo | Tipo | Regla |
 |---|---|---|
-| `id` | string | Formato `mov_0001`. Lo asigna la API. |
+| `id` | string | Formato `mov_0001`. Lo asigna la API. No se reutiliza, aunque el movimiento se elimine. |
 | `tipo` | `"GASTO"` \| `"INGRESO"` | Obligatorio. |
 | `categoria` | enum | Obligatorio. Coherente con `tipo`. |
 | `monto_centimos` | entero | `1` a `1000000`. |
@@ -67,12 +67,14 @@ La lista no repite categorías. Las categorías ausentes conservan su límite.
 | 4 | `DELETE /api/v1/movimientos/{id}` | — | `204` · `404 NO_ENCONTRADO` · `409 FUERA_DE_MES_ACTUAL` |
 | 5 | `GET /api/v1/presupuestos?mes=YYYY-MM` | query `mes` | `200 { "mes": "2026-11", "presupuestos": PresupuestoDTO[] }` · `422 VALIDACION` |
 | 6 | `PUT /api/v1/presupuestos/{mes}` | `GuardarPresupuestosDTO` | `200 { "mes": "2026-11", "presupuestos": PresupuestoDTO[] }` · `422 VALIDACION` |
+| 7 | `GET /api/v1/movimientos/{id}` | — | `200 MovimientoDTO` · `404 NO_ENCONTRADO` |
 
 Reglas por endpoint:
 
 - **1:** ordena por `fecha` descendente y luego por `id`. `mes` ausente o con formato inválido da `422`.
 - **3 y 4:** solo movimientos del mes en curso. Un movimiento de otro mes da `409 FUERA_DE_MES_ACTUAL`. Un `id` inexistente da `404`. El `404` se evalúa antes que el `409`.
 - **3:** si el `PUT` cambia la `fecha` a otro mes, la validación de fecha del movimiento aplica igual (hoy o anterior, últimos `60` días).
+- **7:** devuelve el movimiento de cualquier mes. La regla del mes en curso solo aplica a 3 y 4.
 - **5 y 6:** si un mes no tiene límites guardados, `GET` responde `presupuestos: []`.
 
 ## 4. Errores
@@ -88,7 +90,7 @@ Forma uniforme `ErrorDTO`.
 
 ## 5. Fallos simulados
 
-La API simulada acepta, en la URL de la página, `?fallo=movimientos` o `?fallo=presupuesto`. Con el parámetro activo, las llamadas a los endpoints de ese recurso (1–4 o 5–6) responden `500 ERROR_INTERNO`. Sirve para probar el estado de error y `Reintentar`.
+La API simulada acepta, en la URL de la página, `?fallo=movimientos` o `?fallo=presupuesto`. Con el parámetro activo, las llamadas a los endpoints de ese recurso (1–4 y 7, o 5–6) responden `500 ERROR_INTERNO`. Sirve para probar el estado de error y `Reintentar`.
 
 ## 6. Datos semilla
 
