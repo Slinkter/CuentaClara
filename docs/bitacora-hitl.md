@@ -11,13 +11,14 @@ Registro de decisiones reales donde **corregí** o **rechacé** lo que propuso l
 |  2  | Wireframe · Figma Make     | `Wireframe`      | 3 pantallas (movimientos, registrar, presupuesto) | Puso bloques de estados (cargando, sin resultados, error) dentro de cada pantalla  | `✏️ Corregir` | Los estados no son parte de cada pantalla y ensucian el wireframe; la §6 decía "debajo", ambiguo                     | Mover estados a página aparte "Estados" en el mismo archivo; ajustar §6 del prompt                                                                                                                                                                                                           |
 |  3  | Iteración · Figma Make     | `Wireframe`      | `presupuesto.html`                                | Mostró un límite global de S/ 1 550 en vez de un límite por categoría              | `✏️ Corregir` | Requisito: límite mensual editable por cada una de las 6 categorías de gasto, con avisos en texto con montos exactos | Prompt de corrección: quitar límite global; límite editable por categoría (Comida S/ 600, Transporte S/ 200, Vivienda S/ 800, Servicios S/ 250, Ocio S/ 150, Otros S/ 100); Comida S/ 645.50 con "Te pasaste por S/ 45.50"; Transporte S/ 170.00 con "Cerca del límite"; no cambiar nada más |
 |  4  | Paso 6 · Capa 1            | `Verificación manual` | `componentes.html`, `styles/components.css`         | Enlace "Saltar al contenido" con `.visually-hidden`: sigue oculto al recibir foco (hallazgo de `revisor-a11y`) | `✏️ Corregir` | WCAG 2.4.7 (foco visible) y regla de teclado completo de `html-accesibilidad.md` | Nueva clase `.skip-link` que se muestra con `:focus-visible`; añadido `aria-pressed="false"` al chip deshabilitado |
+|  5  | Paso 14 · HU-03            | `Verificación manual` | `js/pantallas/presupuesto.js`, `presupuesto.html`   | (a) Si fallaba la recarga tras guardar, el foco se perdía, y repintar al volver a la pestaña borraba el error del campo; (b) el mensaje de mes vacío no se anunciaba (2 hallazgos "No cumple" de `revisor-a11y`) | `✏️ Corregir` | (a) WCAG 2.4.3 y 2.4.7 (foco); (b) WCAG 4.1.3 (mensajes de estado) | T16a: foco a `Reintentar` y sin repintado con una edición válida abierta. T16b: mensaje de vacío dentro de `role="status"`. Segunda auditoría: 8 cumple, 0 no cumple (lectura de código) |
 
 ---
 
 ## Resumen y aprendizaje
 
-- **Total de correcciones pedidas (`✏️`):** \_\_\_
-- **Total de cambios rechazados (`❌`):** \_\_\_
+- **Total de correcciones pedidas (`✏️`):** 4 filas (#2 a #5). La #5 agrupa 2 correcciones, así que son 5 correcciones en total.
+- **Total de cambios rechazados (`❌`):** 1 (fila #1).
 - **Reglas nuevas que agregué a `CLAUDE.md` o `.claude/rules/` para no repetir errores:**
-    1. _(ej. "Eliminar siempre usa confirmación en la página; nunca `window.confirm()`.")_
-    2. _(ej. "Todo movimiento de un mes anterior es solo lectura en UI y en API simulada.")_
+    1. "Las capas dependen en una sola dirección. Las fechas puras van en `js/utils/fecha.js` y las reglas de negocio en `js/logica/`; no se duplica formato ni validación." (`CLAUDE.md` §2 y `.claude/rules/javascript.md`)
+    2. "El prefijo `cc-` se usa en custom elements y `@keyframes`; las clases de `components.css` siguen BEM." (`.claude/rules/estilos-css.md`)

@@ -4,7 +4,7 @@ App web personal para registrar gastos e ingresos y controlar un presupuesto men
 
 ## 1. Contexto tecnológico
 - Stack: HTML, CSS y JavaScript con módulos ES (`<script type="module">`). Sin frameworks, sin npm, sin build. JSDoc con `// @ts-check` en todo `js/`.
-- Comandos: pruebas con `node --test`. La UI se abre con Live Server. Si aparece otro comando, agrégalo aquí.
+- Comandos: pruebas con `node --test`. Verificación de entrega con `node scripts/verificar-cuentaclara.mjs`. La UI se abre con Live Server. Si aparece otro comando, agrégalo aquí.
 - Entorno: Windows. Rutas con `\` en comandos de shell, `/` en código.
 
 ## 2. Contexto arquitectónico

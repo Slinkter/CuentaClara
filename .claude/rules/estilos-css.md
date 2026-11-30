@@ -13,4 +13,4 @@ paths:
 - Inputs con `font-size ≥ 1rem`.
 - Sin scroll horizontal a `360 px`. Verifica con `overflow-x` del body en pruebas manuales.
 - Estados (activo, error, aviso) se distinguen con texto, borde o símbolo, nunca solo con color.
-- Clases y componentes con prefijo `cc-`.
+- Prefijo `cc-` en custom elements y `@keyframes`. Las clases de `components.css` siguen BEM (`bloque__elemento--variante`), sin prefijo.
