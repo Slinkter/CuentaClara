@@ -145,7 +145,10 @@ export function montarPresupuesto({
     cerrarEdicion();
     categoriaEnEdicion = categoria;
     barra.editando = true;
-    enfocar(barra, "input");
+    const campo = barra.querySelector("input");
+    campo?.focus();
+    // Seleccionado: lo que se escriba reemplaza el límite actual en vez de anteponerse.
+    campo?.select();
   }
 
   function cancelarEdicion() {
